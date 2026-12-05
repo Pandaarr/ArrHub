@@ -193,9 +193,6 @@ Mon ancienne logique, gardée à 0 : les packs de saison par tranche de taille. 
 
 `Settings > Profiles > Release Profiles`.
 
-> [!WARNING]
-> Un terme simple est cherché **n'importe où dans le titre**, sans tenir compte des majuscules. Chez moi, `avi` (pour bannir les .avi) bloquait *The Aviator* et *Gravity*, `dv` bloquait tout titre contenant « adventure », et `FR` en terme requis laissait passer « **Fr**iends » sans aucune piste française. La parade : écrire les termes en **regex avec des limites de mot**, `/\b...\b/i`. Le point, le tiret, l'espace ou le « + » d'un nom de release comptent comme limites.
-
 Profil sans tag (s'applique à tout) :
 
 - **Doit contenir** : `/\b(multi|vostfr|vost|subfr|french|fr|truefrench|vff|vfi|vof)\b/i` (dans Sonarr, ajouter un second terme `/\b(muet|silent)\b/i`)

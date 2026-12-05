@@ -1,6 +1,21 @@
 # ArrHub
 Guide d'installation et recommandations pour un écosystème Plex complet : automatisation et gestion de téléchargements torrents, stable et safe, demandes, nettoyage et supervision. Pensé pour Plex, mais tout fonctionne aussi avec Jellyfin, présent dans la stack 4 à côté de Plex (ou à sa place).
 
+> [!TIP]
+> **Vous avez déjà votre installation et vous voulez juste les custom formats Radarr/Sonarr ?** C'est par ici ⇢ [custom-formats](custom-formats)
+
+## Sommaire
+
+- [Caractéristiques](#caracteristiques)
+  - [Prérequis](#prérequis)
+  - [Pourquoi utiliser Portainer ?](#portainer)
+- [Les stacks](#les-stacks)
+- [Architecture des dossiers requise](#architecture-des-dossiers-requise)
+- [Guide d'installation](#guide)
+- [Liste des containers et leurs fonctionnalités](#containers)
+- **[Custom formats Radarr / Sonarr](custom-formats)** : formats prêts à importer, profils, page Qualité et réglages qui vont avec
+
+<a id="caracteristiques"></a>
 <h2>Caractéristiques</h2>
 
 Stack utilisée au départ sur un Synology DS918+ (DSM 7.1.1), aujourd'hui sur DSM 7.3 et sur un serveur Linux avec les médias montés depuis le NAS : ça devrait fonctionner avec n'importe quel serveur sur lequel on peut installer Docker.<br>
@@ -17,6 +32,7 @@ Depuis la première version, j'ai découpé mon installation en <b>plusieurs sta
 - Un fournisseur VPN compatible OpenVPN ou WireGuard avec redirection de port (Proton VPN, AirVPN, etc.)
 - Un compte Plex (ou équivalent)
 
+<a id="portainer"></a>
 <h3><a href="https://docs.portainer.io/start/install-ce" target="_blank">Pourquoi utiliser Portainer ?</a></h3>
 
 Bien qu'il soit tout à fait possible de gérer ces stacks directement avec Docker Compose en ligne de commande, ce guide s'appuie sur **Portainer CE** afin de simplifier l'administration quotidienne.
@@ -115,6 +131,7 @@ Un hardlink est simplement une seconde référence vers un même fichier sur le 
 <br>
 
 
+<a id="guide"></a>
 <h2>Guide</h2>
 
 <ol>
@@ -150,6 +167,7 @@ Un hardlink est simplement une seconde référence vers un même fichier sur le 
 > [!IMPORTANT]
 > **Gluetun et ses containers vont ensemble.** Tout ce qui est branché sur un Gluetun (`network_mode: "service:gluetun-video"`) perd son réseau quand Gluetun est recréé. Si vous mettez Gluetun à jour, redéployez toute sa stack. C'est pour ça que Watchtower se contente de <b>prévenir</b> pour ces containers (label `monitor-only`) au lieu de les mettre à jour tout seul.
 
+<a id="containers"></a>
 <h4>*Liste des containers présents dans les stacks suggérées et leurs fonctionnalités :</h4>
 
 <ul>

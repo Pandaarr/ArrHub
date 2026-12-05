@@ -171,11 +171,26 @@ Mon ancienne logique, gardée à 0 : les packs de saison par tranche de taille. 
 | FR | 0 |
 | FRQ | -20 |
 | x265 | 10 |
-| Episode ≤ 600 Mo / 800 Mo / 1 Go / 2 Go | 3 / 2 / 1 / 10 |
+| Episode ≤ 2 Go | 10 |
+| Episode ≤ 1 Go | 1 |
+| Episode ≤ 800 Mo | 2 |
+| Episode ≤ 600 Mo | 3 |
 | Season Pack (toutes tranches), Light, x264 | 0 |
 | DV (WEBDL) | -10000 |
 | **Score minimum** | 0 |
 | **Seuil de mise à niveau** | **90** |
+
+Les bonus « Episode » se **cumulent**, et ne concernent que les épisodes seuls (pas les packs) :
+
+| Taille de l'épisode | Bonus total |
+|---|---|
+| 600 Mo ou moins | 16 (10 + 1 + 2 + 3) |
+| 600 à 800 Mo | 13 (10 + 1 + 2) |
+| 800 Mo à 1 Go | 11 (10 + 1) |
+| 1 à 2 Go | 10 |
+| plus de 2 Go | 0 |
+
+Le +10 sous 2 Go écarte les épisodes démesurés. Les petits bonus (+1 à +3) départagent deux épisodes de même langue en faveur du plus léger, sans jamais faire préférer une VF à un MULTi (écart de 30). Et le Min de la page Qualité empêche de descendre sous le débit acceptable.
 
 **Ultra-HD** : même logique, groupe WEBRip / WEBDL / Bluray 2160p, MULTi / VOF 30, VOST 10, FRQ -20, HDR 10 (le HDR y joue le rôle du x265), Pack MULTi / VOF 50, seuil 90.
 

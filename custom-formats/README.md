@@ -86,14 +86,14 @@ Plafond fixe : le Max de la page Qualité dépend de la durée (20 Go pour 2 h, 
 |---|---|
 | MULTi | 30 |
 | VOF | 30 |
-| VOST | 15 |
-| FR | 0 |
-| FRQ | -20 |
-| x265 | 10 |
-| Max 2 Go | **0** |
 | Max 3 Go | 30 |
 | Max 4 Go | 20 |
+| VOST | 15 |
+| x265 | 10 |
 | Max 6 Go | 10 |
+| FR | 0 |
+| Max 2 Go | **0** |
+| FRQ | -20 |
 | DV (WEBDL) | -10000 |
 | Plus de 20 Go | -10000 |
 | **Score minimum** | 5 |
@@ -108,14 +108,14 @@ Un MULTi ou une VOF de 3 Go ou moins atteint 90 (100 en x265) : Radarr arrête a
 
 | Format | Score |
 |---|---|
-| FR | **30** (la VF passe devant) |
-| MULTi | 20 |
-| VOST | 15 |
-| FRQ | -20 |
 | Max 2 Go | **40** |
+| FR | **30** (la VF passe devant) |
 | Max 3 Go | 30 |
+| MULTi | 20 |
 | Max 4 Go | 20 |
+| VOST | 15 |
 | Max 6 Go | 10 |
+| FRQ | -20 |
 | DV (WEBDL) | -10000 |
 | Plus de 20 Go | -10000 |
 | **Score minimum** | 0 |
@@ -129,9 +129,9 @@ Une VF de 2 Go ou moins fait 130 et atteint le seuil, un MULTi au mieux 120.
 |---|---|
 | MULTi / VOF | 30 |
 | VOST | 15 |
-| FRQ | -20 |
 | HDR | 10 |
 | Max 2 / 3 / 4 / 6 Go | 0 (en 4K ils favorisaient le plus petit fichier) |
+| FRQ | -20 |
 | DV (WEBDL) | -10000 |
 | **Seuil de mise à niveau** | **40** (un 4K MULTi ou VOF en HDR) |
 
@@ -168,14 +168,14 @@ Mon ancienne logique, gardée à 0 : les packs de saison par tranche de taille. 
 | MULTi | 30 |
 | VOF | 30 |
 | VOST | 10 |
-| FR | 0 |
-| FRQ | -20 |
 | x265 | 10 |
 | Episode ≤ 2 Go | 10 |
-| Episode ≤ 1 Go | 1 |
-| Episode ≤ 800 Mo | 2 |
 | Episode ≤ 600 Mo | 3 |
+| Episode ≤ 800 Mo | 2 |
+| Episode ≤ 1 Go | 1 |
+| FR | 0 |
 | Season Pack (toutes tranches), Light, x264 | 0 |
+| FRQ | -20 |
 | DV (WEBDL) | -10000 |
 | **Score minimum** | 0 |
 | **Seuil de mise à niveau** | **90** |

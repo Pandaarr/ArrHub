@@ -1,0 +1,28 @@
+# ArrHub - Stack 4/6 : Plex
+# Seul dans sa stack pour pouvoir le mettre à jour ou le redémarrer sans toucher au reste.
+
+services:
+  plex:
+    # serveur multimédia : https://www.plex.tv/
+    container_name: plex
+    image: lscr.io/linuxserver/plex:latest
+    restart: unless-stopped
+    ports:
+      - 32400:32400
+    devices:
+      # transcodage matériel (Intel Quick Sync), nécessite un Plex Pass ; à retirer si votre NAS n'a pas d'iGPU
+      - /dev/dri:/dev/dri
+    volumes:
+      - /volume1/docker/plex/config:/config
+      - /volume1/docker/plex/transcode:/transcode
+      - /volume1/media:/media
+    environment:
+      - PUID=XXXX
+      - PGID=XXXX
+      - TZ=Europe/Paris
+      - VERSION=docker
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:32400/identity >/dev/null || exit 1"]
+      interval: 60s
+      timeout: 10s
+      retries: 3

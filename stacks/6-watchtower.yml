@@ -1,0 +1,24 @@
+# ArrHub - Stack 6/6 : Watchtower
+# MAJ automatique des images, chaque matin à 7h.
+# containrrr/watchtower n'est plus maintenu (dépôt archivé) : j'utilise le fork nickfedor/watchtower,
+# qui reprend les mêmes variables et les mêmes labels.
+#
+# Les containers marqués com.centurylinklabs.watchtower.monitor-only: "true" (les Gluetun et ce qui
+# passe par eux) ne sont pas mis à jour automatiquement : Watchtower prévient, je redéploie la stack
+# à la main quand ça m'arrange.
+
+services:
+  watchtower:
+    # https://github.com/nicholas-fedor/watchtower
+    container_name: watchtower
+    image: nickfedor/watchtower:latest
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - TZ=Europe/Paris
+      - WATCHTOWER_SCHEDULE=0 0 7 * * *
+      - WATCHTOWER_CLEANUP=false
+      - WATCHTOWER_INCLUDE_RESTARTING=true
+      # notification à chaque MAJ (Telegram, Discord, mail...), format shoutrrr : https://containrrr.dev/shoutrrr/services/overview/
+      - WATCHTOWER_NOTIFICATION_URL=telegram://XXXX@telegram?chats=XXXX

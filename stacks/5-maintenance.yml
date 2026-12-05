@@ -1,0 +1,56 @@
+# ArrHub - Stack 5/6 : demandes, nettoyage et supervision
+# Seerr, Maintainerr, Cleanuparr et Uptime Kuma.
+# Rien ici ne télécharge : pas besoin de VPN.
+
+services:
+  seerr:
+    # demandes de films et séries (les vôtres et celles des utilisateurs de votre Plex) + découverte : https://seerr.dev/
+    container_name: seerr
+    image: ghcr.io/seerr-team/seerr:latest
+    restart: unless-stopped
+    ports:
+      - 5055:5055
+    volumes:
+      - /volume1/docker/seerr/config:/app/config
+    environment:
+      - TZ=Europe/Paris
+
+  maintainerr:
+    # supprime ce que personne ne regarde selon vos règles (non vu depuis X jours, etc.),
+    # avec une collection "Dernière chance" visible dans Plex avant suppression : https://github.com/Maintainerr/Maintainerr
+    container_name: maintainerr
+    image: ghcr.io/maintainerr/maintainerr:latest
+    restart: unless-stopped
+    user: XXXX:XXXX # PUID:PGID
+    ports:
+      - 6246:6246
+    volumes:
+      - /volume1/docker/maintainerr/data:/opt/data
+    environment:
+      - TZ=Europe/Paris
+
+  cleanuparr:
+    # nettoyage des torrents : bloqués, lents, orphelins (plus de hardlink après suppression dans Radarr/Sonarr)... : https://github.com/Cleanuparr/Cleanuparr
+    container_name: cleanuparr
+    image: ghcr.io/cleanuparr/cleanuparr:latest
+    restart: unless-stopped
+    ports:
+      - 11011:11011
+    volumes:
+      - /volume1/docker/cleanuparr:/config
+      - /volume1/media:/media
+    environment:
+      - PUID=XXXX
+      - PGID=XXXX
+      - TZ=Europe/Paris
+      - PORT=11011
+
+  uptime-kuma:
+    # surveillance de tous les services, avec alerte si l'un tombe : https://github.com/louislam/uptime-kuma
+    container_name: uptime-kuma
+    image: ghcr.io/louislam/uptime-kuma:2
+    restart: unless-stopped
+    ports:
+      - 3001:3001
+    volumes:
+      - /volume1/docker/uptime-kuma:/app/data

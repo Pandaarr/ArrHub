@@ -1,9 +1,11 @@
 # ArrHub
-Guide d'installation d'outils d'automatisation et de gestion de téléchargements torrents, stable et safe, pour Plex/Jellyfin (ou autre).
+Guide d'installation et recommandations pour un écosystème Plex complet : automatisation et gestion de téléchargements torrents, stable et safe, demandes, nettoyage et supervision. Pensé pour Plex, mais à part la stack Plex elle-même, tout fonctionne aussi avec Jellyfin.
 
 <h2>Caractéristiques</h2>
 
-Stack utilisé sur un Synology DS918+, DSM 7.1.1-42962 Update 6 mais cela devrait fonctionner avec n'importe quel serveur sur lequel on peut installer Docker.<br>
+Stack utilisée au départ sur un Synology DS918+ (DSM 7.1.1), aujourd'hui sur DSM 7.3 et sur un serveur Linux avec les médias montés depuis le NAS : ça devrait fonctionner avec n'importe quel serveur sur lequel on peut installer Docker.<br>
+<br>
+Depuis la première version, j'ai découpé mon installation en <b>plusieurs stacks</b> plutôt qu'une seule énorme : chacune se met à jour, se redémarre et se dépanne sans toucher aux autres. Ce sont ces stacks, anonymisées, que je partage ici.<br>
 <br>
 <b>Toutes les app sensibles passent à travers un client VPN, donc avoir un compte chez un fournisseur VPN, de préférence avec redirection de port (Proton VPN ou autre) est requis pour utiliser tout cela.</b>
 
@@ -12,12 +14,12 @@ Stack utilisé sur un Synology DS918+, DSM 7.1.1-42962 Update 6 mais cela devrai
 - Un NAS ou serveur capable d'exécuter Docker
 - Docker (ou Container Manager sous DSM 7.2+)
 - Portainer CE
-- Un fournisseur VPN compatible OpenVPN ou WireGuard avec redirection de port (Proton VPN, Mullvad, AirVPN, etc.)
+- Un fournisseur VPN compatible OpenVPN ou WireGuard avec redirection de port (Proton VPN, AirVPN, etc.)
 - Un compte Plex (ou équivalent)
 
 <h3><a href="https://docs.portainer.io/start/install-ce" target="_blank">Pourquoi utiliser Portainer ?</a></h3>
 
-Bien qu'il soit tout à fait possible de gérer cette stack directement avec Docker Compose en ligne de commande, ce guide s'appuie sur **Portainer CE** afin de simplifier l'administration quotidienne.
+Bien qu'il soit tout à fait possible de gérer ces stacks directement avec Docker Compose en ligne de commande, ce guide s'appuie sur **Portainer CE** afin de simplifier l'administration quotidienne.
 
 Portainer fournit une interface web permettant notamment de :
 
@@ -32,6 +34,24 @@ Portainer fournit une interface web permettant notamment de :
 L'utilisation de Portainer n'est pas obligatoire mais elle facilite grandement la maintenance de l'environnement, en particulier pour les utilisateurs peu familiers avec Docker en ligne de commande.
 
 Dans ce guide, toutes les opérations de déploiement et de gestion des conteneurs seront réalisées depuis l'interface web de Portainer.
+
+## Les stacks
+
+| Stack | Contenu | VPN |
+|---|---|---|
+| [1-arr-suite](stacks/1-arr-suite.yml) | Radarr, Sonarr, Lidarr, Bazarr | non |
+| [2-vpn-video](stacks/2-vpn-video.yml) | Gluetun, qBittorrent, Prowlarr, FlareSolverr, cross-seed | **oui** |
+| [3-vpn-audio](stacks/3-vpn-audio.yml) | un second Gluetun, slskd (Soulseek) | **oui** |
+| [4-plex](stacks/4-plex.yml) | Plex | non |
+| [5-maintenance](stacks/5-maintenance.yml) | Seerr, Maintainerr, Cleanuparr, Uptime Kuma | non |
+| [6-watchtower](stacks/6-watchtower.yml) | Watchtower | non |
+
+Seules les stacks 2 et 3 sortent sur Internet pour télécharger, et elles le font **uniquement** par le VPN : si le tunnel tombe, qBittorrent, les indexeurs et Soulseek n'ont plus de connexion du tout (pas de fuite d'IP). Les autres ne font que piloter, servir ou nettoyer.
+
+Vous n'êtes pas obligés de tout prendre : la 1, la 2 et la 4 suffisent pour un Plex automatisé. La 3 ne sert que si vous voulez Soulseek pour la musique, la 5 est du confort (mais quel confort).
+
+> [!NOTE]
+> **Pourquoi deux VPN ?** Un tunnel Proton VPN ne redirige qu'un seul port. qBittorrent et Soulseek en ont besoin chacun pour être joignables par les autres (sinon on ne télécharge que chez ceux qui ont eux-mêmes un port ouvert). Deux Gluetun, deux configurations WireGuard, chacun son port, et chacun le reporte tout seul dans son app.
 
 ## Architecture des dossiers requise
 
@@ -53,7 +73,8 @@ Un hardlink est simplement une seconde référence vers un même fichier sur le 
 /volume1
 │
 ├── docker
-│   ├── gluetun
+│   ├── gluetun-video
+│   ├── gluetun-audio
 │   ├── qbittorrent
 │   ├── radarr
 │   ├── sonarr
@@ -63,6 +84,7 @@ Un hardlink est simplement une seconde référence vers un même fichier sur le 
 └── media
     ├── Films
     ├── Series
+    ├── Musique
     └── Torrents
         ├── InProgress
         ├── Movies
@@ -79,9 +101,16 @@ Un hardlink est simplement une seconde référence vers un même fichier sur le 
 <br>
 
 > [!TIP]
-> **Exemple de montage recommandé dans Radarr, Sonarr et qBittorrent :**
+> **Exemple de montage recommandé dans Radarr, Sonarr, Lidarr, qBittorrent, cross-seed et Plex :**
 > - Host : `/volume1/media`
 > - Container : `/media`
+>
+> Le même chemin des deux côtés, partout : un fichier vu par qBittorrent en `/media/Torrents/Movies/...` doit être vu exactement au même endroit par Radarr.
+
+<br>
+
+> [!TIP]
+> **Sur un serveur Linux avec les médias sur un NAS**, c'est la même logique : monter le partage du NAS (NFS de préférence) sur un seul point, par exemple `/mnt/nas/media`, et remplacer `/volume1/media` par ce chemin dans toutes les stacks. Les hardlinks fonctionnent tant que téléchargements et bibliothèques sont dans ce même partage.
 
 <br>
 
@@ -90,56 +119,78 @@ Un hardlink est simplement une seconde référence vers un même fichier sur le 
 
 <ol>
     <li>Créer un dossier partagé "docker", puis, dedans, le dossier "portainer"</li>
-    <li>Installer Docker (ou Container Manager dans DSM 7.2) [<a href="https://linuxhint.com/run-docker-containers-synology-nas/" target="_blank">tuto</a>]</li>
+    <li>Installer Docker (ou Container Manager dans DSM 7.2) [<a href="https://kb.synology.com/fr-fr/DSM/help/ContainerManager/docker_desc" target="_blank">doc Synology</a>]</li>
     <li>Installer "portainer-ce" dans Docker [<a href="https://mariushosting.com/how-to-install-portainer-on-your-synology-nas/" target="_blank">tuto</a>]</li>
     <li>Créer les dossiers suivant* dans le dossier partagé "docker" :<br>
     bazarr<br>
     cleanuparr<br>
     cross-seed<br>
-    flaresolverr<br>
-    <b>gluetun</b><br>
-    jackett<br>
+    <b>gluetun-video</b><br>
+    <b>gluetun-audio</b> (si stack 3)<br>
+    lidarr<br>
+    maintainerr<br>
+    plex<br>
     prowlarr<br>
-    seerr<br>
     qbittorrent<br>
     radarr<br>
+    seerr<br>
+    slskd (si stack 3)<br>
     sonarr<br>
-    watchtower</li>
+    uptime-kuma</li>
     <li>Ouvrir l'interface Portainer puis créer une nouvelle stack via `Stacks > Add Stack` en utilisant le Web Editor [<a href=https://docs.portainer.io/user/docker/stacks/add#option-1-web-editor target="_blank">tuto</a>]</li>
-    <li>Copier/coller le code docker-compose que j'ai rédigé ici pour installer l'ensemble des containers que j'ai sélectionné* : <a href="https://github.com/Pandaarr/docker-compose-advanced-media/blob/main/stack-portainer-ce" target="_blank">stack-portainer-ce</a>
-    <li>Editer les 'XXXX' ainsi que les PUID, PGID et volumes pour que cela fonctionne avec votre systeme</li>
+    <li>Copier/coller le contenu d'une des stacks du dossier <a href="stacks">stacks</a>, dans l'ordre (1, 2, 3...), une stack Portainer par fichier</li>
+    <li>Editer les 'XXXX' ainsi que les PUID, PGID, IP_DU_NAS, le sous-réseau local et les volumes pour que cela fonctionne avec votre systeme</li>
     PS : Pour connaitre le PUID et PGID d'un utilisateur que vous avez créé via l'interface de votre Synology : <a href="https://mariushosting.com/synology-how-to-find-uid-userid-and-gid-groupid/" target="_blank">tuto</a>
     <li>Cliquer sur "Deploy the stack" tout en bas (vous inquiétez pas, c'est éditable à volonté si jamais vous zappez un truc !)</li>
-    <li>Configurer l'ensemble des images installées avec leurs doc officielles (liens en # commentaire # dans le code du github)</li>
+    <li>Recommencer pour les stacks suivantes</li>
+    <li>Configurer l'ensemble des images installées avec leurs doc officielles (liens en # commentaire # dans chaque fichier)</li>
 </ol>
 
-<h4>*Liste des containers présents dans la stack suggérée et leurs fonctionnalités :</h4>
+> [!IMPORTANT]
+> **Gluetun et ses containers vont ensemble.** Tout ce qui est branché sur un Gluetun (`network_mode: "service:gluetun-video"`) perd son réseau quand Gluetun est recréé. Si vous mettez Gluetun à jour, redéployez toute sa stack. C'est pour ça que Watchtower se contente de <b>prévenir</b> pour ces containers (label `monitor-only`) au lieu de les mettre à jour tout seul.
+
+<h4>*Liste des containers présents dans les stacks suggérées et leurs fonctionnalités :</h4>
 
 <ul>
     <li><b><a href="https://radarr.video/" target="_blank">Radarr</a></b><br>
     Automatisation et gestion de téléchargement de films</li>
     <li><b><a href="https://sonarr.tv/" target="_blank">Sonarr</a></b><br>
     Automatisation et gestion de téléchargement de séries</li>
+    <li><b><a href="https://lidarr.audio/" target="_blank">Lidarr</a></b><br>
+    Automatisation et gestion de téléchargement de musique</li>
     <li><b><a href="https://www.bazarr.media/" target="_blank">Bazarr</a></b><br>
     Automatisation et gestion de téléchargement de sous-titres pour films et séries</li>
-    <li><b><a href="https://seerr.dev/" target="_blank">Seerr</a></b><br>
-    Outil de gestion des requêtes (les vôtres et celles des utilisateurs de votre Plex) et de découverte de médias conçu pour fonctionner avec Plex, Radarr et Sonarr</li>
-    <li><b><a href="https://github.com/qdm12/gluetun#features" target="_blank">Gluetun</a></b><br>
-    Client VPN pour plusieurs fournisseurs VPN, écrit en Go et utilisant OpenVPN ou Wireguard, DNS sur TLS, avec quelques serveurs proxy intégrés</li>
-    <li><b><a href="https://github.com/FlareSolverr/FlareSolverr" target="_blank">Flaresolverr</a></b> <i style="font-size: 12px;">(passe par gluetun)</i><br>
-    Serveur proxy pour contourner la protection Cloudflare et DDoS-GUARD, à renseigner dans Jackett</li>
-    <li><b><a href="https://github.com/Jackett/Jackett" target="_blank">Jackett</a></b> <i style="font-size: 12px;">(passe par gluetun)</i><br>
-    Passerelle entre vos trackers torrent et Radarr, Sonarr...</li>
-	<li><b><a href="https://github.com/prowlarr/prowlarr" target="_blank">Prowlarr</a></b> <i style="font-size: 12px;">(passe par gluetun)</i><br>
-    Alternative à Jackett, Prowlarr est un gestionnaire d'indexeurs/proxy développé à partir de la pile de base populaire *arr .net/reactjs, conçu pour s'intégrer à vos différentes applications PVR. Il prend en charge la gestion aussi bien des trackers Torrent que des indexeurs Usenet. </li>
-	<li><b><a href="https://github.com/cross-seed/cross-seed" target="_blank">Cross-seed</a></b> <i style="font-size: 12px;">(passe par gluetun)</i><br>
-    Le « cross-seeding » consiste à télécharger un torrent à partir d'un tracker et à utiliser ces données pour partager des fichiers sur d'autres trackers. Cela permet de limiter au maximum les téléchargements tout en partageant instantanément des fichiers, ce qui en fait un excellent moyen d'améliorer son ratio et de contribuer à la communauté.</li>
-	<li><b><a href="https://github.com/Cleanuparr/Cleanuparr" target="_blank">Cleanuparr</a></b><br>
-Outil de maintenance pour l'écosystème *Arr permettant notamment de supprimer automatiquement les torrents ayant atteint certains critères (ratio, temps de seed, état dans Radarr/Sonarr, etc.), d'éviter l'accumulation de téléchargements inutiles et de conserver une bibliothèque propre. En gros, si vous supprimez un média dans Radarr/Sonarr, cela va créer un "orphelin" qui n'a pas de hardlink dans votre dossier de téléchargement torrent. Lors du scan de Cleanuparr, ce dernier sera déplacé dans un dossier "unlinked" dans Qbittorrent et sera supprimé physiquement et définitivement à partir du moment où le temps de seed minimum paramétré est atteint.</li>
+    <li><b><a href="https://github.com/qdm12/gluetun-wiki" target="_blank">Gluetun</a></b><br>
+    Client VPN pour plusieurs fournisseurs VPN, écrit en Go et utilisant OpenVPN ou Wireguard, DNS sur TLS, avec quelques serveurs proxy intégrés. Ici en deux exemplaires, un par port redirigé</li>
     <li><b><a href="https://github.com/linuxserver/docker-qbittorrent" target="_blank">qBittorrent</a></b> <i style="font-size: 12px;">(passe par gluetun)</i><br>
-    Client torrent de qualité</li>
-    <li><b><a href="https://github.com/containrrr/watchtower/" target="_blank">Watchtower</a></b><br>
-    MAJ automatique de toutes les images de vos containers ne contenant pas le label 'com.centurylinklabs.watchtower.enable: "false"'</li>
+    Client torrent de qualité. Version libtorrent v1 figée, la v2 n'étant pas prise en charge par tous les trackers</li>
+    <li><b><a href="https://github.com/prowlarr/prowlarr" target="_blank">Prowlarr</a></b> <i style="font-size: 12px;">(passe par gluetun)</i><br>
+    Gestionnaire d'indexeurs/proxy développé à partir de la pile de base populaire *arr .net/reactjs, conçu pour s'intégrer à vos différentes applications PVR. Il prend en charge la gestion aussi bien des trackers Torrent que des indexeurs Usenet, et pousse tout seul les indexeurs dans Radarr, Sonarr et Lidarr</li>
+    <li><b><a href="https://github.com/FlareSolverr/FlareSolverr" target="_blank">Flaresolverr</a></b> <i style="font-size: 12px;">(passe par gluetun)</i><br>
+    Serveur proxy pour contourner la protection Cloudflare et DDoS-GUARD de certains trackers (la page « Just a moment... »). Il ne fait rien tout seul, il faut le brancher dans Prowlarr :
+    <ol>
+        <li>Prowlarr > Settings > Indexers > <b>+</b> > <b>FlareSolverr</b></li>
+        <li>Host : <code>http://localhost:8191</code> (Prowlarr et FlareSolverr partagent le réseau de Gluetun, d'où le localhost)</li>
+        <li>Tags : créer un tag, par exemple <code>flaresolverr</code>, puis Save</li>
+        <li>Mettre ce même tag sur chaque indexeur protégé par Cloudflare (Indexers > éditer l'indexeur > Tags)</li>
+    </ol>
+    ⚠️ Sans tag, FlareSolverr est déclaré mais <b>n'est utilisé par aucun indexeur</b> : Prowlarr ne l'applique qu'aux indexeurs qui partagent son tag. Pas la peine de le mettre partout, chaque passage par FlareSolverr ajoute une dizaine de secondes à la recherche.</li>
+    <li><b><a href="https://github.com/cross-seed/cross-seed" target="_blank">Cross-seed</a></b> <i style="font-size: 12px;">(passe par gluetun)</i><br>
+    Le « cross-seeding » consiste à télécharger un torrent à partir d'un tracker et à utiliser ces données pour partager des fichiers sur d'autres trackers. Cela permet de limiter au maximum les téléchargements tout en partageant instantanément des fichiers, ce qui en fait un excellent moyen d'améliorer son ratio et de contribuer à la communauté.</li>
+    <li><b><a href="https://github.com/slskd/slskd" target="_blank">slskd</a></b> <i style="font-size: 12px;">(passe par gluetun)</i><br>
+    Client Soulseek avec interface web, pour compléter les albums ou discographies que Lidarr ne trouve pas en torrent. Il récupère tout seul le port redirigé par son Gluetun</li>
+    <li><b><a href="https://www.plex.tv/" target="_blank">Plex</a></b><br>
+    Le serveur multimédia, avec transcodage matériel si votre NAS a un iGPU Intel (et un Plex Pass)</li>
+    <li><b><a href="https://seerr.dev/" target="_blank">Seerr</a></b><br>
+    Outil de gestion des requêtes (les vôtres et celles des utilisateurs de votre Plex) et de découverte de médias conçu pour fonctionner avec Plex, Radarr et Sonarr. Successeur d'Overseerr et de Jellyseerr, réunis en un seul projet</li>
+    <li><b><a href="https://github.com/Maintainerr/Maintainerr" target="_blank">Maintainerr</a></b><br>
+    Fait le ménage dans la bibliothèque selon vos règles (pas vu depuis X jours, demandé par quelqu'un qui ne l'a jamais regardé, etc.). Les médias concernés passent d'abord par une collection « Dernière chance » visible dans Plex, puis sont supprimés de Radarr/Sonarr au bout du délai choisi</li>
+	<li><b><a href="https://github.com/Cleanuparr/Cleanuparr" target="_blank">Cleanuparr</a></b><br>
+Outil de maintenance pour l'écosystème *Arr permettant notamment de supprimer automatiquement les torrents ayant atteint certains critères (ratio, temps de seed, état dans Radarr/Sonarr, etc.), d'éviter l'accumulation de téléchargements inutiles et de conserver une bibliothèque propre. En gros, si vous supprimez un média dans Radarr/Sonarr (ou si Maintainerr le fait pour vous), cela va créer un "orphelin" qui n'a pas de hardlink dans votre dossier de téléchargement torrent. Lors du scan de Cleanuparr, ce dernier sera déplacé dans un dossier "unlinked" dans Qbittorrent et sera supprimé physiquement et définitivement à partir du moment où le temps de seed minimum paramétré est atteint.</li>
+    <li><b><a href="https://github.com/louislam/uptime-kuma" target="_blank">Uptime Kuma</a></b><br>
+    Surveille que tout répond, et vous prévient (Telegram, Discord, mail...) quand quelque chose tombe</li>
+    <li><b><a href="https://github.com/nicholas-fedor/watchtower" target="_blank">Watchtower</a></b><br>
+    MAJ automatique de toutes les images de vos containers. Le dépôt d'origine (containrrr) est archivé, j'utilise le fork maintenu par nickfedor, mêmes variables et mêmes labels. Les containers marqués 'com.centurylinklabs.watchtower.monitor-only: "true"' sont seulement signalés, pas mis à jour</li>
 </ul>
 
 <br>

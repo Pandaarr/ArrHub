@@ -1,0 +1,65 @@
+# ArrHub - Stack 3/6 : le VPN "audio" pour Soulseek
+# Un second Gluetun, dédié à slskd. Pourquoi pas le même que la stack 2 ? Parce qu'un tunnel
+# Proton VPN ne redirige qu'UN port, et que qBittorrent comme Soulseek en veulent un chacun pour
+# être joignables (sinon on ne télécharge que chez les autres qui ont un port ouvert).
+
+services:
+  gluetun-audio:
+    # https://github.com/qdm12/gluetun-wiki
+    image: qmcgaw/gluetun:latest
+    container_name: gluetun-audio
+    restart: unless-stopped
+    labels:
+      com.centurylinklabs.watchtower.monitor-only: "true"
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    ports:
+      - 5030:5030/tcp # slskd Web UI
+    volumes:
+      - /volume1/docker/gluetun-audio:/gluetun
+    environment:
+      - VPN_SERVICE_PROVIDER=protonvpn
+      - VPN_TYPE=wireguard
+      - WIREGUARD_PRIVATE_KEY=XXXX # une AUTRE clé que celle du VPN vidéo (une configuration WireGuard par tunnel)
+      - SERVER_COUNTRIES=France
+      - PORT_FORWARD_ONLY=on
+      - VPN_PORT_FORWARDING=on
+      # slskd interroge l'API de Gluetun pour connaître le port redirigé : on la protège par une clé
+      - HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE={"auth":"apikey","apikey":"XXXX"}
+      - BLOCK_MALICIOUS=off
+      - FIREWALL_OUTBOUND_SUBNETS=192.168.0.0/24
+      - TZ=Europe/Paris
+      - PUID=XXXX
+      - PGID=XXXX
+
+  slskd:
+    # client Soulseek moderne avec Web UI, pratique pour compléter une discographie que Lidarr ne trouve pas : https://github.com/slskd/slskd
+    image: slskd/slskd:latest
+    container_name: slskd
+    restart: unless-stopped
+    depends_on:
+      - gluetun-audio
+    volumes:
+      - /volume1/docker/slskd:/app
+      - /volume1/media:/media
+    environment:
+      - PUID=XXXX
+      - PGID=XXXX
+      - TZ=Europe/Paris
+      - SLSKD_HTTP_PORT=5030
+      - SLSKD_USERNAME=XXXX # compte de la Web UI
+      - SLSKD_PASSWORD=XXXX
+      - SLSKD_SLSK_USERNAME=XXXX # compte Soulseek
+      - SLSKD_SLSK_PASSWORD=XXXX
+      # slskd récupère tout seul le port redirigé par Gluetun et l'utilise pour Soulseek
+      - SLSKD_VPN=true
+      - SLSKD_VPN_PORT_FORWARDING=true
+      - SLSKD_VPN_GLUETUN_URL=http://localhost:8000
+      - SLSKD_VPN_GLUETUN_API_KEY=XXXX # la même clé que dans HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE
+      - SLSKD_SHARED_DIR=/media/Musique
+      - SLSKD_DOWNLOADS_DIR=/media/Musique/Soulseek
+      # évite de partager les fichiers techniques de DSM
+      - SLSKD_SHARE_FILTER=SYNOINDEX_MEDIA_INFO;\.DS_Store;\.ini;Thumbs.db;\#recycle;\@eaDir
+    network_mode: "service:gluetun-audio"

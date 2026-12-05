@@ -1,0 +1,62 @@
+{
+  "name": "Pack VOF",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "Pack de saison",
+      "implementation": "ReleaseTypeSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "value": 3
+      }
+    },
+    {
+      "name": "Langue française",
+      "implementation": "LanguageSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "value": 2,
+        "exceptLanguage": false
+      }
+    },
+    {
+      "name": "Langue originale",
+      "implementation": "LanguageSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "value": -2,
+        "exceptLanguage": false
+      }
+    },
+    {
+      "name": "Exclusion MULTI",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": true,
+      "required": true,
+      "fields": {
+        "value": "(?i)\\bMULTI(?:[ ._-]?(?:VOF|TRUEFRENCH|VFF|VFI|VFI2|VFB|VFQ|VFQ2|VF2|FRENCH|TRUEFR))?\\b|\\bFR\\s*\\+\\s*[A-Z]{2}\\b|\\b[A-Z]{2}\\s*\\+\\s*FR\\b"
+      }
+    },
+    {
+      "name": "480p OUT",
+      "implementation": "ResolutionSpecification",
+      "negate": true,
+      "required": true,
+      "fields": {
+        "value": 480
+      }
+    },
+    {
+      "name": "720p OUT",
+      "implementation": "ResolutionSpecification",
+      "negate": true,
+      "required": true,
+      "fields": {
+        "value": 720
+      }
+    }
+  ]
+}

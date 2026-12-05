@@ -1,0 +1,70 @@
+{
+  "name": "FR",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "Langue",
+      "implementation": "LanguageSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "value": 2,
+        "exceptLanguage": false
+      }
+    },
+    {
+      "name": "480p OUT",
+      "implementation": "ResolutionSpecification",
+      "negate": true,
+      "required": true,
+      "fields": {
+        "value": 480
+      }
+    },
+    {
+      "name": "720p OUT",
+      "implementation": "ResolutionSpecification",
+      "negate": true,
+      "required": true,
+      "fields": {
+        "value": 720
+      }
+    },
+    {
+      "name": "Exclusion VFQ",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": true,
+      "required": true,
+      "fields": {
+        "value": "(?i)\\b(?:VFQ|VFQ2)\\b"
+      }
+    },
+    {
+      "name": "Exclusion FRENCH.CA",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": true,
+      "required": true,
+      "fields": {
+        "value": "(?i)\\bFRENCH[ ._-]+CA\\b"
+      }
+    },
+    {
+      "name": "Exclusion MULTI",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": true,
+      "required": true,
+      "fields": {
+        "value": "(?i)\\bMULTI(?:[ ._-]?(?:VOF|TRUEFRENCH|VFF|VFI|VFB|VFQ|VF2))?\\b|\\bFR\\s*\\+\\s*[A-Z]{2}\\b|\\b[A-Z]{2}\\s*\\+\\s*FR\\b"
+      }
+    },
+    {
+      "name": "Title FR",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "value": "(?i)\\b(?:VOF|TRUEFRENCH|VFF|VFI|VFB|FRENCH|TRUEFR)\\b"
+      }
+    }
+  ]
+}

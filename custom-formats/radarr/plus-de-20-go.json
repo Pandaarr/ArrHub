@@ -1,0 +1,16 @@
+{
+  "name": "Plus de 20 Go",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "Plus de 20 Go",
+      "implementation": "SizeSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "min": 20,
+        "max": 10000
+      }
+    }
+  ]
+}

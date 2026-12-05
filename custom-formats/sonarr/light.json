@@ -1,0 +1,15 @@
+{
+  "name": "Light",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "x265",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "value": "x265|h265|light|hevc"
+      }
+    }
+  ]
+}

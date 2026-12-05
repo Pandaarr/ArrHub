@@ -1,0 +1,43 @@
+{
+  "name": "Episode ≤ 1 Go",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "1 Go max",
+      "implementation": "SizeSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    {
+      "name": "480p OUT",
+      "implementation": "ResolutionSpecification",
+      "negate": true,
+      "required": true,
+      "fields": {
+        "value": 480
+      }
+    },
+    {
+      "name": "720p OUT",
+      "implementation": "ResolutionSpecification",
+      "negate": true,
+      "required": true,
+      "fields": {
+        "value": 720
+      }
+    },
+    {
+      "name": "Single Episode",
+      "implementation": "ReleaseTypeSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "value": 1
+      }
+    }
+  ]
+}

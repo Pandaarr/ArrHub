@@ -1,0 +1,34 @@
+{
+  "name": "Max 6 Go",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "6 Go max",
+      "implementation": "SizeSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "min": 0,
+        "max": 6
+      }
+    },
+    {
+      "name": "720p OUT",
+      "implementation": "ResolutionSpecification",
+      "negate": true,
+      "required": true,
+      "fields": {
+        "value": 720
+      }
+    },
+    {
+      "name": "480p OUT",
+      "implementation": "ResolutionSpecification",
+      "negate": true,
+      "required": true,
+      "fields": {
+        "value": 480
+      }
+    }
+  ]
+}

@@ -199,4 +199,4 @@ Outil de maintenance pour l'écosystème *Arr permettant notamment de supprimer 
 <br>
 
 > [!TIP]
-> **Pour aller plus loin, les custom format Radarr/Sonarr :** Mini guide pour grab et MAJ ses médias dans la version la plus légère, à ajuster pour la qualité souhaitée, avec des formats personnalisés et un profil unique dans Radarr et dans Sonarr ⇢ https://github.com/Pandaarr/arr-custom-formats
+> **Pour aller plus loin, les custom format Radarr/Sonarr :** Mini guide pour grab et MAJ ses médias dans la version la plus légère sans rogner sur la qualité, avec des formats personnalisés (prêts à importer), un profil unique dans Radarr et dans Sonarr, et les réglages qui vont avec ⇢ [custom-formats](custom-formats)

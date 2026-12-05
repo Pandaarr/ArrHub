@@ -1,5 +1,5 @@
 # ArrHub
-Guide d'installation et recommandations pour un écosystème Plex complet : automatisation et gestion de téléchargements torrents, stable et safe, demandes, nettoyage et supervision. Pensé pour Plex, mais à part la stack Plex elle-même, tout fonctionne aussi avec Jellyfin.
+Guide d'installation et recommandations pour un écosystème Plex complet : automatisation et gestion de téléchargements torrents, stable et safe, demandes, nettoyage et supervision. Pensé pour Plex, mais tout fonctionne aussi avec Jellyfin, présent dans la stack 4 à côté de Plex (ou à sa place).
 
 <h2>Caractéristiques</h2>
 
@@ -42,13 +42,13 @@ Dans ce guide, toutes les opérations de déploiement et de gestion des conteneu
 | [1-arr-suite](stacks/1-arr-suite.yml) | Radarr, Sonarr, Lidarr, Bazarr | non |
 | [2-vpn-video](stacks/2-vpn-video.yml) | Gluetun, qBittorrent, Prowlarr, FlareSolverr, cross-seed | **oui** |
 | [3-vpn-audio](stacks/3-vpn-audio.yml) | un second Gluetun, slskd (Soulseek) | **oui** |
-| [4-plex](stacks/4-plex.yml) | Plex | non |
+| [4-plex-jellyfin](stacks/4-plex-jellyfin.yml) | Plex, Jellyfin | non |
 | [5-maintenance](stacks/5-maintenance.yml) | Seerr, Maintainerr, Cleanuparr, Uptime Kuma | non |
 | [6-watchtower](stacks/6-watchtower.yml) | Watchtower | non |
 
 Seules les stacks 2 et 3 sortent sur Internet pour télécharger, et elles le font **uniquement** par le VPN : si le tunnel tombe, qBittorrent, les indexeurs et Soulseek n'ont plus de connexion du tout (pas de fuite d'IP). Les autres ne font que piloter, servir ou nettoyer.
 
-Vous n'êtes pas obligés de tout prendre : la 1, la 2 et la 4 suffisent pour un Plex automatisé. La 3 ne sert que si vous voulez Soulseek pour la musique, la 5 est du confort (mais quel confort).
+Vous n'êtes pas obligés de tout prendre : la 1, la 2 et la 4 suffisent pour un Plex (ou un Jellyfin) automatisé. La 3 ne sert que si vous voulez Soulseek pour la musique, la 5 est du confort (mais quel confort).
 
 > [!NOTE]
 > **Pourquoi deux VPN ?** Un tunnel Proton VPN ne redirige qu'un seul port. qBittorrent et Soulseek en ont besoin chacun pour être joignables par les autres (sinon on ne télécharge que chez ceux qui ont eux-mêmes un port ouvert). Deux Gluetun, deux configurations WireGuard, chacun son port, et chacun le reporte tout seul dans son app.
@@ -101,7 +101,7 @@ Un hardlink est simplement une seconde référence vers un même fichier sur le 
 <br>
 
 > [!TIP]
-> **Exemple de montage recommandé dans Radarr, Sonarr, Lidarr, qBittorrent, cross-seed et Plex :**
+> **Exemple de montage recommandé dans Radarr, Sonarr, Lidarr, qBittorrent, cross-seed, Plex et Jellyfin :**
 > - Host : `/volume1/media`
 > - Container : `/media`
 >
@@ -127,6 +127,7 @@ Un hardlink est simplement une seconde référence vers un même fichier sur le 
     cross-seed<br>
     <b>gluetun-video</b><br>
     <b>gluetun-audio</b> (si stack 3)<br>
+    jellyfin<br>
     lidarr<br>
     maintainerr<br>
     plex<br>
@@ -181,6 +182,8 @@ Un hardlink est simplement une seconde référence vers un même fichier sur le 
     Client Soulseek avec interface web, pour compléter les albums ou discographies que Lidarr ne trouve pas en torrent. Il récupère tout seul le port redirigé par son Gluetun</li>
     <li><b><a href="https://www.plex.tv/" target="_blank">Plex</a></b><br>
     Le serveur multimédia, avec transcodage matériel si votre NAS a un iGPU Intel (et un Plex Pass)</li>
+    <li><b><a href="https://jellyfin.org/" target="_blank">Jellyfin</a></b><br>
+    Le serveur multimédia libre et gratuit, alternative ou complément à Plex sur la même bibliothèque, avec transcodage matériel sans abonnement. Seerr, Radarr, Sonarr, Bazarr et Maintainerr fonctionnent aussi avec lui</li>
     <li><b><a href="https://seerr.dev/" target="_blank">Seerr</a></b><br>
     Outil de gestion des requêtes (les vôtres et celles des utilisateurs de votre Plex) et de découverte de médias conçu pour fonctionner avec Plex, Radarr et Sonarr. Successeur d'Overseerr et de Jellyseerr, réunis en un seul projet</li>
     <li><b><a href="https://github.com/Maintainerr/Maintainerr" target="_blank">Maintainerr</a></b><br>

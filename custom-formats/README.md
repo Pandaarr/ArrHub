@@ -4,6 +4,17 @@ Mini guide pour grab et MAJ ses médias dans la version la plus légère **sans 
 L'idée en une phrase : c'est le **débit minimum** (page Qualité) qui garantit qu'un fichier est regardable, et le **score** (formats personnalisés) qui choisit, au-dessus de ce plancher, la bonne langue et le bon codec. La taille brute ne sert presque plus à rien, et je vous explique pourquoi plus bas.<br>
 <br>
 
+## Sommaire
+
+- [Importer les formats et éditer les profils](#importer)
+- [1. La page Qualité : le vrai garde-fou](#qualite)
+- [2. Radarr](#radarr) : [custom formats](#radarr-formats) · [profils HD-1080p, Kids-FR, Ultra-HD](#radarr-profils)
+- [3. Sonarr](#sonarr) : [custom formats](#sonarr-formats) · [profils et packs de saison](#sonarr-profils)
+- [4. Profils de release](#release)
+- [5. Les petits réglages qui vont avec](#reglages)
+
+<a id="importer"></a>
+
 1. Pour importer les **custom formats** (les fichiers `.json` des dossiers [radarr](radarr) et [sonarr](sonarr)), se référer aux **TRaSH Guides** suivant :<br>
 <b>Radarr :</b> <a href="https://trash-guides.info/Radarr/Radarr-import-custom-formats/" target="_blank">Créer</a> | <a href="https://trash-guides.info/Radarr/Radarr-how-to-update-custom-formats/" target="_blank">Mettre à jour</a><br>
 <b>Sonarr :</b> <a href="https://trash-guides.info/Sonarr/sonarr-import-custom-formats/" target="_blank">Créer</a> | <a href="https://trash-guides.info/Sonarr/sonarr-how-to-update-custom-formats/" target="_blank">Mettre à jour</a>
@@ -13,6 +24,8 @@ L'idée en une phrase : c'est le **débit minimum** (page Qualité) qui garantit
 [Sonarr profil](https://trash-guides.info/Sonarr/sonarr-setup-quality-profiles/)
 <br>
 <br>
+
+<a id="qualite"></a>
 
 ## 1. La page Qualité : le vrai garde-fou
 
@@ -38,7 +51,11 @@ Le **Min** refuse net tout ce qui est en dessous. Le **Préféré** ne départag
 > [!IMPORTANT]
 > Le Min ne s'applique qu'aux **nouvelles** releases : un fichier déjà présent, même à 500 kb/s, n'est jamais disqualifié. Pour remplacer les vieux fichiers trop maigres, il faut une recherche (et un barème qui ne les protège pas, voir plus bas).
 
+<a id="radarr"></a>
+
 ## 2. Radarr
+
+<a id="radarr-formats"></a>
 
 ### Custom Formats
 
@@ -77,6 +94,8 @@ Orienter vers des releases de moins de 3, 4 ou 6 Go. Les bonus se cumulent (un f
 <br>
 **[Plus de 20 Go](radarr/plus-de-20-go.json)**<br>
 Plafond fixe : le Max de la page Qualité dépend de la durée (20 Go pour 2 h, mais 30 Go pour 3 h), celui-là non.<br>
+
+<a id="radarr-profils"></a>
 
 ### Profils
 
@@ -135,7 +154,11 @@ Une VF de 2 Go ou moins fait 130 et atteint le seuil, un MULTi au mieux 120.
 | DV (WEBDL) | -10000 |
 | **Seuil de mise à niveau** | **40** (un 4K MULTi ou VOF en HDR) |
 
+<a id="sonarr"></a>
+
 ## 3. Sonarr
+
+<a id="sonarr-formats"></a>
 
 ### Custom Formats
 
@@ -156,6 +179,8 @@ Orienter vers des épisodes légers. Petits bonus seulement : ils départagent d
 <br>
 **[Light](sonarr/light.json)**, **[Season Pack ≤ 3](sonarr/season-pack-max-3-go.json)** / **[6](sonarr/season-pack-max-6-go.json)** / **[9](sonarr/season-pack-max-9-go.json)** / **[12](sonarr/season-pack-max-12-go.json)** / **[15 Go](sonarr/season-pack-max-15-go.json)**, **[Season Pack > 15 Go](sonarr/season-pack-plus-de-15-go.json)**<br>
 Mon ancienne logique, gardée à 0 : les packs de saison par tranche de taille. Ça ne marche pas, pour une raison expliquée juste en dessous.<br>
+
+<a id="sonarr-profils"></a>
 
 ### Profils
 
@@ -204,6 +229,8 @@ Le +10 sous 2 Go écarte les épisodes démesurés. Les petits bonus (+1 à +3) 
 > [!WARNING]
 > **Sonarr ne connaît pas la taille d'un pack déjà importé**, seulement celle de chaque fichier épisode. Pour lui, un épisode issu d'un pack de 12 Go pèse 1,2 Go, donc « ≤ 3 Go » : un barème par taille de pack ne fait JAMAIS remplacer un pack par un pack plus léger (l'ancien a toujours l'air plus petit). C'est pour ça que mes « Season Pack ≤ N Go » sont à 0. Un pack ne se remplace automatiquement que s'il est mieux noté sur autre chose (x264 → x265, VOSTFR → MULTi) ; un pack x265 plus léger se prend à la main.
 
+<a id="release"></a>
+
 ## 4. Profils de release (Radarr et Sonarr)
 
 `Settings > Profiles > Release Profiles`.
@@ -216,6 +243,8 @@ Profil sans tag (s'applique à tout) :
   - `/^(?!.*\bhdr).*\b(dv|dovi|dolby[ ._-]?vision)\b/i` : le Dolby Vision est refusé **sauf** si le titre mentionne aussi du HDR (hybride DV + HDR10, lisible partout)
 
 Et un second profil pour les équipes que vous ne voulez plus voir : **Ne doit pas contenir** `/\b(equipe1|equipe2)\b/i`.
+
+<a id="reglages"></a>
 
 ## 5. Les petits réglages qui vont avec
 

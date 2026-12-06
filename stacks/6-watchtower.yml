@@ -7,6 +7,10 @@
 # passe par eux) ne sont pas mis à jour automatiquement : Watchtower prévient, je redéploie la stack
 # à la main quand ça m'arrange.
 
+# Variables à renseigner dans Portainer (Environment variables, sous l'éditeur de la stack) :
+# TZ, WATCHTOWER_NOTIFICATION_URL (secret)
+# Voir « Variables d'environnement et secrets » dans le README.
+
 services:
   watchtower:
     # https://github.com/nicholas-fedor/watchtower
@@ -16,9 +20,10 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
-      - TZ=Europe/Paris
+      - TZ=${TZ:-Europe/Paris}
       - WATCHTOWER_SCHEDULE=0 0 7 * * *
       - WATCHTOWER_CLEANUP=false
       - WATCHTOWER_INCLUDE_RESTARTING=true
       # notification à chaque MAJ (Telegram, Discord, mail...), format shoutrrr : https://containrrr.dev/shoutrrr/services/overview/
-      - WATCHTOWER_NOTIFICATION_URL=telegram://XXXX@telegram?chats=XXXX
+      # (ex. telegram://TOKEN@telegram?chats=CHAT_ID)
+      - WATCHTOWER_NOTIFICATION_URL=${WATCHTOWER_NOTIFICATION_URL}

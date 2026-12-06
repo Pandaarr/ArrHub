@@ -5,6 +5,11 @@
 #
 # Les ports des apps derrière le VPN se publient sur Gluetun, pas sur l'app elle-même.
 
+# Variables à renseigner dans Portainer (Environment variables, sous l'éditeur de la stack) :
+# PUID, PGID, TZ, DOCKER_DIR, MEDIA_DIR, LAN_SUBNET, VPN_COUNTRIES,
+# WIREGUARD_PRIVATE_KEY_VIDEO (secret)
+# Voir « Variables d'environnement et secrets » dans le README.
+
 services:
   gluetun-video:
     # client VPN pour plusieurs fournisseurs, en OpenVPN ou WireGuard : https://github.com/qdm12/gluetun-wiki
@@ -29,22 +34,22 @@ services:
       - 8388:8388/tcp # Shadowsocks
       - 8388:8388/udp # Shadowsocks
     volumes:
-      - /volume1/docker/gluetun-video:/gluetun
+      - ${DOCKER_DIR:-/volume1/docker}/gluetun-video:/gluetun
     environment:
       - VPN_SERVICE_PROVIDER=protonvpn
       - VPN_TYPE=wireguard
-      - WIREGUARD_PRIVATE_KEY=XXXX
-      - SERVER_COUNTRIES=France
+      - WIREGUARD_PRIVATE_KEY=${WIREGUARD_PRIVATE_KEY_VIDEO}
+      - SERVER_COUNTRIES=${VPN_COUNTRIES:-France}
       - PORT_FORWARD_ONLY=on
       - VPN_PORT_FORWARDING=on
       # MAJ automatique du port d'écoute de qBittorrent à chaque nouveau port attribué par le VPN
       - VPN_PORT_FORWARDING_UP_COMMAND=/bin/sh -c 'wget -O- --retry-connrefused --post-data "json={\"listen_port\":{{PORT}}}" http://127.0.0.1:8080/api/v2/app/setPreferences 2>&1'
       - BLOCK_MALICIOUS=off
       # autorise l'accès aux Web UI depuis votre réseau local (à adapter : 192.168.1.0/24, etc.)
-      - FIREWALL_OUTBOUND_SUBNETS=192.168.0.0/24
-      - TZ=Europe/Paris
-      - PUID=XXXX
-      - PGID=XXXX
+      - FIREWALL_OUTBOUND_SUBNETS=${LAN_SUBNET:-192.168.0.0/24}
+      - TZ=${TZ:-Europe/Paris}
+      - PUID=${PUID}
+      - PGID=${PGID}
 
   qbittorrent:
     # client torrent : https://www.qbittorrent.org/
@@ -57,13 +62,13 @@ services:
     labels:
       com.centurylinklabs.watchtower.monitor-only: "true"
     environment:
-      - PUID=XXXX
-      - PGID=XXXX
-      - TZ=Europe/Paris
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ:-Europe/Paris}
       - WEBUI_PORT=8080
     volumes:
-      - /volume1/docker/qbittorrent/config:/config
-      - /volume1/media:/media
+      - ${DOCKER_DIR:-/volume1/docker}/qbittorrent/config:/config
+      - ${MEDIA_DIR:-/volume1/media}:/media
     network_mode: "service:gluetun-video"
 
   prowlarr:
@@ -74,11 +79,11 @@ services:
     depends_on:
       - gluetun-video
     environment:
-      - PUID=XXXX
-      - PGID=XXXX
-      - TZ=Europe/Paris
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ:-Europe/Paris}
     volumes:
-      - /volume1/docker/prowlarr/data:/config
+      - ${DOCKER_DIR:-/volume1/docker}/prowlarr/data:/config
     network_mode: "service:gluetun-video"
 
   flaresolverr:
@@ -94,7 +99,7 @@ services:
       - LOG_LEVEL=info
       - LOG_HTML=false
       - CAPTCHA_SOLVER=none
-      - TZ=Europe/Paris
+      - TZ=${TZ:-Europe/Paris}
     network_mode: "service:gluetun-video"
 
   cross-seed:
@@ -105,13 +110,13 @@ services:
     depends_on:
       - gluetun-video
       - qbittorrent
-    user: XXXX:XXXX # le même PUID:PGID que qBittorrent (cross-seed ne gère pas PUID/PGID)
+    user: ${PUID}:${PGID} # le même PUID:PGID que qBittorrent (cross-seed ne gère pas PUID/PGID)
     labels:
       com.centurylinklabs.watchtower.monitor-only: "true"
     environment:
-      - TZ=Europe/Paris
+      - TZ=${TZ:-Europe/Paris}
     volumes:
-      - /volume1/docker/cross-seed:/config
-      - /volume1/media:/media
+      - ${DOCKER_DIR:-/volume1/docker}/cross-seed:/config
+      - ${MEDIA_DIR:-/volume1/media}:/media
     command: daemon --verbose
     network_mode: "service:gluetun-video"

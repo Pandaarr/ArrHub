@@ -5,6 +5,10 @@
 # IMPORTANT : monter /volume1/media en entier (et pas Films, Series, Torrents séparément),
 # sinon pas de hardlinks. Le même chemin (/media) doit se retrouver dans qBittorrent (stack 2).
 
+# Variables à renseigner dans Portainer (Environment variables, sous l'éditeur de la stack) :
+# PUID, PGID, TZ, DOCKER_DIR, MEDIA_DIR
+# Voir « Variables d'environnement et secrets » dans le README.
+
 services:
   radarr:
     # automatisation et gestion de téléchargement de films : https://radarr.video/
@@ -15,12 +19,12 @@ services:
     ports:
       - 7878:7878
     volumes:
-      - /volume1/docker/radarr:/config
-      - /volume1/media:/media
+      - ${DOCKER_DIR:-/volume1/docker}/radarr:/config
+      - ${MEDIA_DIR:-/volume1/media}:/media
     environment:
-      - PUID=XXXX
-      - PGID=XXXX
-      - TZ=Europe/Paris
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ:-Europe/Paris}
 
   sonarr:
     # automatisation et gestion de téléchargement de séries : https://sonarr.tv/
@@ -30,12 +34,12 @@ services:
     ports:
       - 8989:8989
     volumes:
-      - /volume1/docker/sonarr:/config
-      - /volume1/media:/media
+      - ${DOCKER_DIR:-/volume1/docker}/sonarr:/config
+      - ${MEDIA_DIR:-/volume1/media}:/media
     environment:
-      - PUID=XXXX
-      - PGID=XXXX
-      - TZ=Europe/Paris
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ:-Europe/Paris}
 
   lidarr:
     # automatisation et gestion de téléchargement de musique : https://lidarr.audio/
@@ -47,12 +51,12 @@ services:
     ports:
       - 8686:8686
     volumes:
-      - /volume1/docker/lidarr/config:/config
-      - /volume1/media:/media
+      - ${DOCKER_DIR:-/volume1/docker}/lidarr/config:/config
+      - ${MEDIA_DIR:-/volume1/media}:/media
     environment:
-      - PUID=XXXX
-      - PGID=XXXX
-      - TZ=Europe/Paris
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ:-Europe/Paris}
 
   bazarr:
     # automatisation et gestion de téléchargement de sous-titres pour films et séries : https://www.bazarr.media/
@@ -62,9 +66,9 @@ services:
     ports:
       - 6767:6767
     volumes:
-      - /volume1/docker/bazarr:/config
-      - /volume1/media:/media
+      - ${DOCKER_DIR:-/volume1/docker}/bazarr:/config
+      - ${MEDIA_DIR:-/volume1/media}:/media
     environment:
-      - PUID=XXXX
-      - PGID=XXXX
-      - TZ=Europe/Paris
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ:-Europe/Paris}

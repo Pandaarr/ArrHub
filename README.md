@@ -152,6 +152,18 @@ Un hardlink est simplement une seconde référence vers un même fichier sur le 
     slskd (si stack 3)<br>
     sonarr<br>
     uptime-kuma</li>
+</ol>
+
+> [!TIP]
+> **Plus rapide, en une commande SSH** (sur un Synology : activer SSH dans `Panneau de configuration > Terminal & SNMP`, puis `ssh votre_utilisateur@IP_DU_NAS`). Remplacer `XXXX:XXXX` par votre PUID:PGID, et retirer `gluetun-audio slskd` si vous ne prenez pas la stack 3 :
+> ```sh
+> cd /volume1/docker && \
+> DOSSIERS="radarr sonarr lidarr/config bazarr gluetun-video qbittorrent/config prowlarr/data cross-seed gluetun-audio slskd plex/config plex/transcode jellyfin/config jellyfin/cache seerr/config maintainerr/data cleanuparr uptime-kuma" && \
+> sudo mkdir -p $DOSSIERS && sudo chown -R XXXX:XXXX $DOSSIERS
+> ```
+> Elle crée aussi les sous-dossiers que les stacks montent (`plex/config`, `qbittorrent/config`…) et les donne à votre utilisateur : sinon Docker les crée au premier démarrage au nom de root, et certaines apps ne peuvent plus y écrire.
+
+<ol start="5">
     <li>Ouvrir l'interface Portainer puis créer une nouvelle stack via `Stacks > Add Stack` en utilisant le Web Editor [<a href=https://docs.portainer.io/user/docker/stacks/add#option-1-web-editor target="_blank">tuto</a>]</li>
     <li>Copier/coller le contenu d'une des stacks du dossier <a href="stacks">stacks</a>, dans l'ordre (1, 2, 3...), une stack Portainer par fichier</li>
     <li>Editer les 'XXXX' (PUID, PGID), le sous-réseau local et les volumes pour que cela fonctionne avec votre systeme</li>

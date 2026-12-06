@@ -4,6 +4,16 @@ Mini guide pour grab et MAJ ses médias dans la version la plus légère **sans 
 L'idée en une phrase : c'est le **débit minimum** (page Qualité) qui garantit qu'un fichier est regardable, et le **score** (formats personnalisés) qui choisit, au-dessus de ce plancher, la bonne langue et le bon codec. La taille brute ne sert presque plus à rien, et je vous explique pourquoi plus bas.<br>
 <br>
 
+> [!NOTE]
+> **L'esprit du profil : sobre en place, pas au rabais.** Il vise la version la plus légère qui reste agréable à regarder, dans la bonne langue. Et comme téléchargements et bibliothèque partagent les mêmes fichiers (hardlinks), **toute votre bibliothèque reste en partage automatiquement**, sur plusieurs trackers grâce à cross-seed, sans aucun espace disque en plus. Quand un fichier est remplacé par une meilleure version, Cleanuparr s'occupe de l'ancien torrent une fois le temps de seed minimum atteint.
+
+> [!TIP]
+> **Tout s'ajuste en quelques clics, selon votre place et vos exigences :**
+> - **Plus de qualité :** monter le Min de la page Qualité, et baisser les bonus de taille (`Max 3 / 4 / 6 Go` dans Radarr, `Episode ≤ N` dans Sonarr).
+> - **Encore plus léger :** abaisser le Max de la page Qualité, ou donner plus de poids aux bonus de taille. Le Min reste le plancher (voir plus bas pourquoi « Max 2 Go » est à 0).
+> - **La 4K :** le profil Ultra-HD est fourni. **Le Remux :** ajouter la qualité Remux au groupe du profil, en sachant que les fichiers seront bien plus lourds.
+> - **Une autre préférence de langue :** changer les scores de MULTi, VOF, FR et VOST. C'est leur écart qui décide (le profil Kids-FR en est un exemple).
+
 ## Sommaire
 
 - [Importer les formats et éditer les profils](#importer)

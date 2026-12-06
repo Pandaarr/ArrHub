@@ -65,7 +65,7 @@ Dans ce guide, toutes les opérations de déploiement et de gestion des conteneu
 
 Seules les stacks 2 et 3 sortent sur Internet pour télécharger, et elles le font **uniquement** par le VPN : si le tunnel tombe, qBittorrent, les indexeurs et Soulseek n'ont plus de connexion du tout (pas de fuite d'IP). Les autres ne font que piloter, servir ou nettoyer.
 
-Vous n'êtes pas obligés de tout prendre : la 1, la 2 et la 4 suffisent pour un Plex (ou un Jellyfin) automatisé. La 3 ne sert que si vous voulez Soulseek pour la musique, la 5 est du confort (mais quel confort).
+Vous n'êtes pas obligés de tout prendre : la 1, la 2 et la 4 suffisent pour un Plex (ou un Jellyfin) automatisé. La 3 ne sert que si vous voulez Soulseek pour la musique, la 5 est du confort.
 
 > [!NOTE]
 > **Pourquoi deux connexions VPN ?** Un seul abonnement suffit, mais il faut deux connexions simultanées : une connexion Proton VPN ne redirige qu'un seul port, et qBittorrent comme Soulseek en ont besoin chacun pour être joignables par les autres (sinon on ne télécharge que chez ceux qui ont eux-mêmes un port ouvert). Deux Gluetun, chacun avec sa configuration WireGuard et son port, qu'il reporte tout seul dans son app. Chaque connexion compte dans la limite d'appareils de votre abonnement.

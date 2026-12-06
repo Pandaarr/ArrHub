@@ -2,10 +2,6 @@
 # Seerr, Maintainerr, Cleanuparr et Uptime Kuma.
 # Rien ici ne télécharge : pas besoin de VPN.
 
-# Variables à renseigner dans Portainer (Environment variables, sous l'éditeur de la stack) :
-# PUID, PGID, TZ, DOCKER_DIR, MEDIA_DIR
-# Voir « Variables d'environnement et secrets » dans le README.
-
 services:
   seerr:
     # demandes de films et séries (les vôtres et celles des utilisateurs de votre Plex) + découverte : https://seerr.dev/
@@ -15,9 +11,9 @@ services:
     ports:
       - 5055:5055
     volumes:
-      - ${DOCKER_DIR:-/volume1/docker}/seerr/config:/app/config
+      - /volume1/docker/seerr/config:/app/config
     environment:
-      - TZ=${TZ:-Europe/Paris}
+      - TZ=Europe/Paris
 
   maintainerr:
     # supprime ce que personne ne regarde selon vos règles (non vu depuis X jours, etc.),
@@ -25,13 +21,13 @@ services:
     container_name: maintainerr
     image: ghcr.io/maintainerr/maintainerr:latest
     restart: unless-stopped
-    user: ${PUID}:${PGID}
+    user: XXXX:XXXX # PUID:PGID
     ports:
       - 6246:6246
     volumes:
-      - ${DOCKER_DIR:-/volume1/docker}/maintainerr/data:/opt/data
+      - /volume1/docker/maintainerr/data:/opt/data
     environment:
-      - TZ=${TZ:-Europe/Paris}
+      - TZ=Europe/Paris
 
   cleanuparr:
     # nettoyage des torrents : bloqués, lents, orphelins (plus de hardlink après suppression dans Radarr/Sonarr)... : https://github.com/Cleanuparr/Cleanuparr
@@ -41,12 +37,12 @@ services:
     ports:
       - 11011:11011
     volumes:
-      - ${DOCKER_DIR:-/volume1/docker}/cleanuparr:/config
-      - ${MEDIA_DIR:-/volume1/media}:/media
+      - /volume1/docker/cleanuparr:/config
+      - /volume1/media:/media
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
-      - TZ=${TZ:-Europe/Paris}
+      - PUID=XXXX
+      - PGID=XXXX
+      - TZ=Europe/Paris
       - PORT=11011
 
   uptime-kuma:
@@ -57,4 +53,4 @@ services:
     ports:
       - 3001:3001
     volumes:
-      - ${DOCKER_DIR:-/volume1/docker}/uptime-kuma:/app/data
+      - /volume1/docker/uptime-kuma:/app/data

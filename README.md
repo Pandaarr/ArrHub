@@ -12,7 +12,7 @@ Guide d'installation et recommandations pour un écosystème Plex complet : auto
 - [Les stacks](#les-stacks)
 - [Architecture des dossiers requise](#architecture-des-dossiers-requise)
 - [Guide d'installation](#guide)
-- [Variables d'environnement et secrets](#variables)
+- [Les secrets dans Portainer](#variables)
 - [Liste des containers et leurs fonctionnalités](#containers)
 - **[Custom formats Radarr / Sonarr](custom-formats)** : formats prêts à importer, profils, page Qualité et réglages qui vont avec
 
@@ -157,8 +157,9 @@ Un hardlink est simplement une seconde référence vers un même fichier sur le 
     sonarr<br>
     uptime-kuma</li>
     <li>Ouvrir l'interface Portainer puis créer une nouvelle stack via `Stacks > Add Stack` en utilisant le Web Editor [<a href=https://docs.portainer.io/user/docker/stacks/add#option-1-web-editor target="_blank">tuto</a>]</li>
-    <li>Copier/coller le contenu d'une des stacks du dossier <a href="stacks">stacks</a>, dans l'ordre (1, 2, 3...), une stack Portainer par fichier. Le fichier se colle tel quel, il n'y a rien à modifier dedans</li>
-    <li>Compléter le fichier <code>.env</code> qui porte le même nom que la stack (remplacer les <code>XXXX</code>, adapter les chemins et le sous-réseau), puis le charger sous l'éditeur, dans <b>Environment variables</b> : voir <a href="#variables">Variables d'environnement et secrets</a></li>
+    <li>Copier/coller le contenu d'une des stacks du dossier <a href="stacks">stacks</a>, dans l'ordre (1, 2, 3...), une stack Portainer par fichier</li>
+    <li>Editer les 'XXXX' (PUID, PGID), le sous-réseau local et les volumes pour que cela fonctionne avec votre systeme</li>
+    <li>Pour les stacks 2, 3 et 6 : compléter le fichier <code>.env</code> du même nom (clés VPN, mots de passe, notification) et le charger sous l'éditeur, dans <b>Environment variables</b> : voir <a href="#variables">Les secrets dans Portainer</a></li>
     PS : Pour connaitre le PUID et PGID d'un utilisateur que vous avez créé via l'interface de votre Synology : <a href="https://mariushosting.com/synology-how-to-find-uid-userid-and-gid-groupid/" target="_blank">tuto</a>
     <li>Cliquer sur "Deploy the stack" tout en bas (vous inquiétez pas, c'est éditable à volonté si jamais vous zappez un truc !)</li>
     <li>Recommencer pour les stacks suivantes</li>
@@ -169,48 +170,32 @@ Un hardlink est simplement une seconde référence vers un même fichier sur le 
 > **Gluetun et ses containers vont ensemble.** Tout ce qui est branché sur un Gluetun (`network_mode: "service:gluetun-video"`) perd son réseau quand Gluetun est recréé. Si vous mettez Gluetun à jour, redéployez toute sa stack. C'est pour ça que Watchtower se contente de <b>prévenir</b> pour ces containers (label `monitor-only`) au lieu de les mettre à jour tout seul.
 
 <a id="variables"></a>
-<h2>Variables d'environnement et secrets</h2>
+<h2>Les secrets dans Portainer</h2>
 
-Les stacks ne contiennent **aucune valeur personnelle** : identifiants, chemins, clés et mots de passe sont des variables `${...}`, renseignées dans Portainer. Le même fichier `.yml` se colle donc tel quel, et une mise à jour du guide se recopie sans rien ressaisir.
+Les clés et mots de passe ne s'écrivent **pas dans les stacks** : ce sont des variables `${...}`, renseignées dans Portainer. On peut ainsi recopier une stack mise à jour, la montrer ou la partager sans jamais exposer ses identifiants. Seules les stacks 2, 3 et 6 en ont, chacune avec son fichier `.env` factice à compléter :
 
-Chaque stack a son fichier `.env` factice, à compléter :
-
-| Stack | Fichier à compléter | Variables |
-|---|---|---|
-| 1 | [1-arr-suite.env](stacks/1-arr-suite.env) | `PUID`, `PGID`, `TZ`, volumes `DOCKER_DIR` et `MEDIA_DIR` |
-| 2 | [2-vpn-video.env](stacks/2-vpn-video.env) | `PUID`, `PGID`, `TZ`, volumes `DOCKER_DIR` et `MEDIA_DIR`, `LAN_SUBNET`, `VPN_COUNTRIES`, `WIREGUARD_PRIVATE_KEY_VIDEO` |
-| 3 | [3-vpn-audio.env](stacks/3-vpn-audio.env) | `PUID`, `PGID`, `TZ`, volumes `DOCKER_DIR` et `MEDIA_DIR`, `LAN_SUBNET`, `VPN_COUNTRIES`, `WIREGUARD_PRIVATE_KEY_AUDIO`, `GLUETUN_AUDIO_API_KEY`, `SLSKD_WEB_USERNAME`, `SLSKD_WEB_PASSWORD`, `SLSKD_SLSK_USERNAME`, `SLSKD_SLSK_PASSWORD` |
-| 4 | [4-plex-jellyfin.env](stacks/4-plex-jellyfin.env) | `PUID`, `PGID`, `TZ`, volumes `DOCKER_DIR` et `MEDIA_DIR` |
-| 5 | [5-maintenance.env](stacks/5-maintenance.env) | `PUID`, `PGID`, `TZ`, volumes `DOCKER_DIR` et `MEDIA_DIR` |
-| 6 | [6-watchtower.env](stacks/6-watchtower.env) | `TZ`, `WATCHTOWER_NOTIFICATION_URL` |
-
-| Variable | Rôle |
-|---|---|
-| `PUID`, `PGID` | l'utilisateur et le groupe propriétaires des dossiers ([tuto Synology](https://mariushosting.com/synology-how-to-find-uid-userid-and-gid-groupid/)), les mêmes dans toutes les stacks |
-| `TZ` | le fuseau horaire (`Europe/Paris` par défaut) |
-| `DOCKER_DIR` | le dossier des configurations (`/volume1/docker` par défaut) |
-| `MEDIA_DIR` | le dossier parent commun des médias et des téléchargements (`/volume1/media` par défaut, voir [hardlinks](#architecture-des-dossiers-requise)) |
-| `LAN_SUBNET` | votre réseau local, pour accéder aux Web UI derrière le VPN (`192.168.0.0/24` par défaut, `192.168.1.0/24` chez beaucoup de box) |
-| `VPN_COUNTRIES` | le pays des serveurs VPN (`France` par défaut) |
-| `WIREGUARD_PRIVATE_KEY_VIDEO` / `_AUDIO` | la ligne `PrivateKey` de la configuration WireGuard générée chez votre fournisseur, **une configuration différente par tunnel**, avec la redirection de port activée |
-| `GLUETUN_AUDIO_API_KEY` | une longue chaîne aléatoire de votre choix (un gestionnaire de mots de passe fait ça très bien) : elle protège l'API de Gluetun que slskd interroge |
-| `SLSKD_WEB_USERNAME` / `PASSWORD` | le compte de la Web UI de slskd, à inventer |
-| `SLSKD_SLSK_USERNAME` / `PASSWORD` | votre compte Soulseek (créé à la première connexion s'il n'existe pas) |
-| `WATCHTOWER_NOTIFICATION_URL` | l'adresse de notification au format [shoutrrr](https://containrrr.dev/shoutrrr/services/overview/), par exemple `telegram://TOKEN@telegram?chats=CHAT_ID` |
+| Stack | Fichier à compléter | Secret | Où le trouver |
+|---|---|---|---|
+| 2 | [2-vpn-video.env](stacks/2-vpn-video.env) | `WIREGUARD_PRIVATE_KEY_VIDEO` | la ligne `PrivateKey` d'une configuration WireGuard générée chez votre fournisseur VPN, redirection de port activée |
+| 3 | [3-vpn-audio.env](stacks/3-vpn-audio.env) | `WIREGUARD_PRIVATE_KEY_AUDIO` | idem, mais **une autre configuration** que celle de la stack 2 (un tunnel = une configuration) |
+| | | `GLUETUN_AUDIO_API_KEY` | une longue chaîne aléatoire de votre choix (un gestionnaire de mots de passe fait ça très bien) : elle protège l'API de Gluetun que slskd interroge |
+| | | `SLSKD_WEB_USERNAME`, `SLSKD_WEB_PASSWORD` | le compte de la Web UI de slskd, à inventer |
+| | | `SLSKD_SLSK_USERNAME`, `SLSKD_SLSK_PASSWORD` | votre compte Soulseek |
+| 6 | [6-watchtower.env](stacks/6-watchtower.env) | `WATCHTOWER_NOTIFICATION_URL` | l'adresse de notification au format [shoutrrr](https://containrrr.dev/shoutrrr/services/overview/), elle contient le jeton du bot : `telegram://TOKEN@telegram?chats=CHAT_ID` |
 
 **Où les mettre dans Portainer :**
 
-1. `Stacks > Add stack`, coller le `.yml` dans le **Web editor**.
-2. Juste en dessous, section **Environment variables** : cliquer sur **Load variables from .env file** et choisir le `.env` complété. Ou passer en **Advanced mode** et y coller son contenu (une ligne `NOM=valeur` par variable).
+1. `Stacks > Add stack`, coller la stack dans le **Web editor**.
+2. Juste en dessous, section **Environment variables** : **Load variables from .env file** et choisir le `.env` complété, ou passer en **Advanced mode** et y coller son contenu (une ligne `NOM=valeur` par secret).
 3. **Deploy the stack**.
 
-Pour changer une valeur plus tard : `Stacks >` la stack `> Editor`, même section en bas de page, puis **Update the stack**.
+Pour changer un secret plus tard : `Stacks >` la stack `> Editor`, même section en bas de page, puis **Update the stack**.
 
 > [!WARNING]
-> **Ne publiez jamais un `.env` complété** (GitHub, forum, capture d'écran) : il contient vos clés VPN et vos mots de passe. Gardez-le dans un gestionnaire de mots de passe ou dans Portainer seulement.
+> **Ne publiez jamais un `.env` complété** (GitHub, forum, capture d'écran). Gardez-le dans un gestionnaire de mots de passe, ou seulement dans Portainer.
 
 > [!NOTE]
-> Ce ne sont pas des « secrets » au sens Docker (ceux-là demandent Docker Swarm) : Portainer garde ces valeurs dans sa base, et elles sont lisibles par qui administre Portainer ou le serveur. Pour un serveur personnel c'est le bon compromis : l'important est qu'elles ne soient plus dans les fichiers qu'on copie, partage ou publie.
+> Ce ne sont pas des « secrets » au sens Docker (ceux-là demandent Docker Swarm) : Portainer garde ces valeurs dans sa base, lisibles par qui administre Portainer ou le serveur. Pour un serveur personnel c'est le bon compromis : l'important est qu'elles ne soient plus dans les fichiers qu'on copie, partage ou publie.
 
 <a id="containers"></a>
 <h4>*Liste des containers présents dans les stacks suggérées et leurs fonctionnalités :</h4>

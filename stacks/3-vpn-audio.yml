@@ -3,11 +3,10 @@
 # Proton VPN ne redirige qu'UN port, et que qBittorrent comme Soulseek en veulent un chacun pour
 # être joignables (sinon on ne télécharge que chez les autres qui ont un port ouvert).
 
-# Variables à renseigner dans Portainer (Environment variables, sous l'éditeur de la stack) :
-# PUID, PGID, TZ, DOCKER_DIR, MEDIA_DIR, LAN_SUBNET, VPN_COUNTRIES,
+# Secrets à renseigner dans Portainer (Environment variables, sous l'éditeur de la stack) :
 # WIREGUARD_PRIVATE_KEY_AUDIO, GLUETUN_AUDIO_API_KEY, SLSKD_WEB_USERNAME, SLSKD_WEB_PASSWORD,
-# SLSKD_SLSK_USERNAME, SLSKD_SLSK_PASSWORD (secrets)
-# Voir « Variables d'environnement et secrets » dans le README.
+# SLSKD_SLSK_USERNAME, SLSKD_SLSK_PASSWORD
+# Modèle à compléter : le fichier .env du même nom. Voir « Secrets » dans le README.
 
 services:
   gluetun-audio:
@@ -24,21 +23,21 @@ services:
     ports:
       - 5030:5030/tcp # slskd Web UI
     volumes:
-      - ${DOCKER_DIR:-/volume1/docker}/gluetun-audio:/gluetun
+      - /volume1/docker/gluetun-audio:/gluetun
     environment:
       - VPN_SERVICE_PROVIDER=protonvpn
       - VPN_TYPE=wireguard
       - WIREGUARD_PRIVATE_KEY=${WIREGUARD_PRIVATE_KEY_AUDIO} # une AUTRE clé que celle du VPN vidéo (une configuration WireGuard par tunnel)
-      - SERVER_COUNTRIES=${VPN_COUNTRIES:-France}
+      - SERVER_COUNTRIES=France
       - PORT_FORWARD_ONLY=on
       - VPN_PORT_FORWARDING=on
       # slskd interroge l'API de Gluetun pour connaître le port redirigé : on la protège par une clé
       - HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE={"auth":"apikey","apikey":"${GLUETUN_AUDIO_API_KEY}"}
       - BLOCK_MALICIOUS=off
-      - FIREWALL_OUTBOUND_SUBNETS=${LAN_SUBNET:-192.168.0.0/24}
-      - TZ=${TZ:-Europe/Paris}
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - FIREWALL_OUTBOUND_SUBNETS=192.168.0.0/24
+      - TZ=Europe/Paris
+      - PUID=XXXX
+      - PGID=XXXX
 
   slskd:
     # client Soulseek moderne avec Web UI, pratique pour compléter une discographie que Lidarr ne trouve pas : https://github.com/slskd/slskd
@@ -48,12 +47,12 @@ services:
     depends_on:
       - gluetun-audio
     volumes:
-      - ${DOCKER_DIR:-/volume1/docker}/slskd:/app
-      - ${MEDIA_DIR:-/volume1/media}:/media
+      - /volume1/docker/slskd:/app
+      - /volume1/media:/media
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
-      - TZ=${TZ:-Europe/Paris}
+      - PUID=XXXX
+      - PGID=XXXX
+      - TZ=Europe/Paris
       - SLSKD_HTTP_PORT=5030
       - SLSKD_USERNAME=${SLSKD_WEB_USERNAME} # compte de la Web UI
       - SLSKD_PASSWORD=${SLSKD_WEB_PASSWORD}

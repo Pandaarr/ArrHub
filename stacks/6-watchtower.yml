@@ -7,9 +7,9 @@
 # passe par eux) ne sont pas mis à jour automatiquement : Watchtower prévient, je redéploie la stack
 # à la main quand ça m'arrange.
 
-# Variables à renseigner dans Portainer (Environment variables, sous l'éditeur de la stack) :
-# TZ, WATCHTOWER_NOTIFICATION_URL (secret)
-# Voir « Variables d'environnement et secrets » dans le README.
+# Secrets à renseigner dans Portainer (Environment variables, sous l'éditeur de la stack) :
+# WATCHTOWER_NOTIFICATION_URL
+# Modèle à compléter : le fichier .env du même nom. Voir « Secrets » dans le README.
 
 services:
   watchtower:
@@ -20,7 +20,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
-      - TZ=${TZ:-Europe/Paris}
+      - TZ=Europe/Paris
       - WATCHTOWER_SCHEDULE=0 0 7 * * *
       - WATCHTOWER_CLEANUP=false
       - WATCHTOWER_INCLUDE_RESTARTING=true

@@ -2,10 +2,6 @@
 # Dans leur propre stack pour pouvoir les mettre à jour ou les redémarrer sans toucher au reste.
 # Les deux peuvent tourner ensemble sur la même bibliothèque, ou n'en garder qu'un : supprimer le bloc de l'autre.
 
-# Variables à renseigner dans Portainer (Environment variables, sous l'éditeur de la stack) :
-# PUID, PGID, TZ, DOCKER_DIR, MEDIA_DIR
-# Voir « Variables d'environnement et secrets » dans le README.
-
 services:
   plex:
     # serveur multimédia : https://www.plex.tv/
@@ -18,13 +14,13 @@ services:
       # transcodage matériel (Intel Quick Sync), nécessite un Plex Pass ; à retirer si votre NAS n'a pas d'iGPU
       - /dev/dri:/dev/dri
     volumes:
-      - ${DOCKER_DIR:-/volume1/docker}/plex/config:/config
-      - ${DOCKER_DIR:-/volume1/docker}/plex/transcode:/transcode
-      - ${MEDIA_DIR:-/volume1/media}:/media
+      - /volume1/docker/plex/config:/config
+      - /volume1/docker/plex/transcode:/transcode
+      - /volume1/media:/media
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
-      - TZ=${TZ:-Europe/Paris}
+      - PUID=XXXX
+      - PGID=XXXX
+      - TZ=Europe/Paris
       - VERSION=docker
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:32400/identity >/dev/null || exit 1"]
@@ -44,10 +40,10 @@ services:
       # transcodage matériel (Intel Quick Sync / VAAPI) ; à retirer si votre NAS n'a pas d'iGPU
       - /dev/dri:/dev/dri
     volumes:
-      - ${DOCKER_DIR:-/volume1/docker}/jellyfin/config:/config
-      - ${DOCKER_DIR:-/volume1/docker}/jellyfin/cache:/cache
-      - ${MEDIA_DIR:-/volume1/media}:/media
+      - /volume1/docker/jellyfin/config:/config
+      - /volume1/docker/jellyfin/cache:/cache
+      - /volume1/media:/media
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
-      - TZ=${TZ:-Europe/Paris}
+      - PUID=XXXX
+      - PGID=XXXX
+      - TZ=Europe/Paris

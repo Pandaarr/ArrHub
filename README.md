@@ -19,7 +19,7 @@ Guide d'installation et recommandations pour un écosystème Plex complet : auto
 <a id="caracteristiques"></a>
 <h2>Caractéristiques</h2>
 
-Stack utilisée au départ sur un Synology DS918+ (DSM 7.1.1), aujourd'hui sur DSM 7.3 et sur un serveur Linux avec les médias montés depuis le NAS : ça devrait fonctionner avec n'importe quel serveur sur lequel on peut installer Docker.<br>
+Testé sur un Synology DS918+ (DSM 7.1 à 7.3) et sur un serveur Linux. Le guide s'adapte à n'importe quelle configuration capable de faire tourner Docker.<br>
 <br>
 Depuis la première version, j'ai découpé mon installation en <b>plusieurs stacks</b> plutôt qu'une seule énorme : chacune se met à jour, se redémarre et se dépanne sans toucher aux autres. Ce sont ces stacks, anonymisées, que je partage ici.<br>
 <br>

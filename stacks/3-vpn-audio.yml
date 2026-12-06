@@ -1,7 +1,8 @@
 # ArrHub - Stack 3/6 : la connexion VPN "audio" pour Soulseek
-# Un second Gluetun, dédié à slskd : une seconde connexion VPN sur le même abonnement. Pourquoi pas
-# la même que la stack 2 ? Parce qu'une connexion Proton VPN ne redirige qu'UN port, et que qBittorrent comme Soulseek en veulent un chacun pour
-# être joignables (sinon on ne télécharge que chez les autres qui ont un port ouvert).
+# Un second Gluetun, dédié à slskd : une seconde connexion VPN sur le même abonnement.
+# Pourquoi pas la même que la stack 2 ? Parce qu'une connexion Proton VPN ne redirige qu'UN port,
+# et que qBittorrent comme Soulseek en veulent un chacun pour être joignables (sinon on ne
+# télécharge que chez les autres qui ont un port ouvert).
 
 # Secrets à renseigner dans Portainer (Environment variables, sous l'éditeur de la stack) :
 # WIREGUARD_PRIVATE_KEY_AUDIO, GLUETUN_AUDIO_API_KEY, SLSKD_WEB_USERNAME, SLSKD_WEB_PASSWORD,

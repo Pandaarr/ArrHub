@@ -107,7 +107,15 @@ Remplacer `utilisateur1` et `utilisateur2` par les comptes dont les demandes ne 
 - il a été vu par celui qui l'a demandé et téléchargé il y a plus de **20 jours**,
 - ou il a été téléchargé il y a plus de **40 jours**, vu ou non ;
 
-et dans les deux cas : pas demandé par les comptes protégés, ni Animation ni Familial, vu moins de 8 fois. La science-fiction et l'horreur sont gardées, sauf les Marvel.
+et dans les deux cas : pas demandé par les comptes protégés, vu moins de 8 fois, et pas d'un genre que je garde.
+
+> [!NOTE]
+> **Mes goûts sont dans ces règles, à adapter aux vôtres :**
+> - la **science-fiction** et l'**horreur**, je les garde : un film de ces genres ne part jamais...
+> - ... **sauf si c'est un Marvel**. Je n'aime pas Marvel : science-fiction ou pas, il suit les mêmes règles que les autres films 😄
+> - l'**animation** et les films **familiaux** ne partent jamais non plus (ce sont ceux des enfants).
+>
+> Pour changer de goûts, modifier les listes de genres et de studios dans le fichier avant l'import, ou dans le formulaire de Maintainerr après. Les genres sont ceux de Plex, dans la langue de votre bibliothèque (ici en français : `Science-Fiction`, `Horreur`, `Animation`, `Familial`).
 
 **Séries**, uniquement terminées et demandées dans Seerr, plus regardées depuis 15 jours et pas demandées par les comptes protégés. Une série part quand
 - son dernier épisode vu remonte à plus de **40 jours**,

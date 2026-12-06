@@ -1,0 +1,17 @@
+{
+    "Movies": {
+        "save_path": "/media/Torrents/Movies"
+    },
+    "TV Shows": {
+        "save_path": "/media/Torrents/TV Shows"
+    },
+    "Music": {
+        "save_path": "/media/Torrents/Music"
+    },
+    "cross-seed-link": {
+        "save_path": ""
+    },
+    "cleanuparr-unlinked": {
+        "save_path": ""
+    }
+}

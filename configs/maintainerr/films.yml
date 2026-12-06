@@ -1,0 +1,91 @@
+mediaType: MOVIES
+rules:
+  - "0":
+      - firstValue: Plex.studios
+        action: CONTAINS
+        customValue:
+          type: text
+          value: '["Marvel Studios", "Marvel Entertainment", "Marvel"]'
+      - operator: OR
+        firstValue: Plex.genre
+        action: NOT_CONTAINS_PARTIAL
+        customValue:
+          type: text
+          value: '["Science-Fiction", "Horreur"]'
+      - operator: AND
+        firstValue: Plex.seenBy
+        action: CONTAINS
+        lastValue: Seerr.addUser
+      - operator: AND
+        firstValue: Seerr.isRequested
+        action: EQUALS
+        customValue:
+          type: boolean
+          value: "true"
+      - operator: AND
+        firstValue: Seerr.mediaAddedAt
+        action: BEFORE
+        customValue:
+          type: custom_days
+          value: "20"
+      - operator: AND
+        firstValue: Seerr.addUser
+        action: NOT_CONTAINS
+        customValue:
+          type: text
+          value: '["utilisateur1", "utilisateur2"]'
+      - operator: AND
+        firstValue: Plex.genre
+        action: NOT_CONTAINS
+        customValue:
+          type: text
+          value: '["Animation", "Familial"]'
+      - operator: AND
+        firstValue: Plex.viewCount
+        action: SMALLER
+        customValue:
+          type: number
+          value: 8
+  - "1":
+      - operator: OR
+        firstValue: Plex.studios
+        action: CONTAINS
+        customValue:
+          type: text
+          value: '["Marvel Studios", "Marvel Entertainment", "Marvel"]'
+      - operator: OR
+        firstValue: Plex.genre
+        action: NOT_CONTAINS_PARTIAL
+        customValue:
+          type: text
+          value: '["Science-Fiction", "Horreur"]'
+      - operator: AND
+        firstValue: Seerr.mediaAddedAt
+        action: BEFORE
+        customValue:
+          type: custom_days
+          value: "40"
+      - operator: AND
+        firstValue: Seerr.isRequested
+        action: EQUALS
+        customValue:
+          type: boolean
+          value: "true"
+      - operator: AND
+        firstValue: Seerr.addUser
+        action: NOT_CONTAINS
+        customValue:
+          type: text
+          value: '["utilisateur1", "utilisateur2"]'
+      - operator: AND
+        firstValue: Plex.genre
+        action: NOT_CONTAINS
+        customValue:
+          type: text
+          value: '["Animation", "Familial"]'
+      - operator: AND
+        firstValue: Plex.viewCount
+        action: SMALLER
+        customValue:
+          type: number
+          value: 8

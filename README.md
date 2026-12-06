@@ -14,6 +14,7 @@ Guide d'installation et recommandations pour un écosystème Plex complet : auto
 - [Guide d'installation](#guide)
 - [Les secrets dans Portainer](#variables)
 - [Liste des containers et leurs fonctionnalités](#containers)
+- **[Configurations des apps](configs)** : cross-seed, qBittorrent, Cleanuparr, Maintainerr et slskd, anonymisées
 - **[Custom formats Radarr / Sonarr](custom-formats)** : formats prêts à importer, profils, page Qualité et réglages qui vont avec
 
 <a id="caracteristiques"></a>
@@ -233,7 +234,7 @@ Pour changer un secret plus tard : `Stacks >` la stack `> Editor`, même section
     </ol>
     ⚠️ Sans tag, FlareSolverr est déclaré mais <b>n'est utilisé par aucun indexeur</b> : Prowlarr ne l'applique qu'aux indexeurs qui partagent son tag. Pas la peine de le mettre partout, chaque passage par FlareSolverr ajoute une dizaine de secondes à la recherche.</li>
     <li><b><a href="https://github.com/cross-seed/cross-seed" target="_blank">Cross-seed</a></b> <i style="font-size: 12px;">(passe par gluetun)</i><br>
-    Le « cross-seeding » consiste à télécharger un torrent à partir d'un tracker et à utiliser ces données pour partager des fichiers sur d'autres trackers. Cela permet de limiter au maximum les téléchargements tout en partageant instantanément des fichiers, ce qui en fait un excellent moyen d'améliorer son ratio et de contribuer à la communauté. Pour qu'il cherche chaque torrent dès la fin de son téléchargement, il faut le prévenir depuis qBittorrent :
+    Le « cross-seeding » consiste à télécharger un torrent à partir d'un tracker et à utiliser ces données pour partager des fichiers sur d'autres trackers. Cela permet de limiter au maximum les téléchargements tout en partageant instantanément des fichiers, ce qui en fait un excellent moyen d'améliorer son ratio et de contribuer à la communauté (exemple de configuration ⇢ <a href="configs#cross-seed">configs</a>). Pour qu'il cherche chaque torrent dès la fin de son téléchargement, il faut le prévenir depuis qBittorrent :
     <ol>
         <li>qBittorrent > Options > Téléchargements > <b>Exécuter à la complétion d'un torrent</b></li>
         <li>Commande : <code>curl -XPOST http://127.0.0.1:2468/api/webhook?apikey=XXXX -d "infoHash=%I"</code> (qBittorrent et cross-seed partagent le réseau de Gluetun, d'où le 127.0.0.1)</li>

@@ -1,0 +1,98 @@
+mediaType: SHOWS
+rules:
+  - "0":
+      - firstValue: Seerr.isRequested
+        action: EQUALS
+        customValue:
+          type: boolean
+          value: "true"
+      - operator: AND
+        firstValue: Plex.sw_lastWatched
+        action: BEFORE
+        customValue:
+          type: custom_days
+          value: "40"
+      - operator: AND
+        firstValue: Sonarr.ended
+        action: EQUALS
+        customValue:
+          type: boolean
+          value: "true"
+      - operator: AND
+        firstValue: Seerr.addUser
+        action: NOT_CONTAINS
+        customValue:
+          type: text
+          value: '["utilisateur1", "utilisateur2"]'
+      - operator: AND
+        firstValue: Plex.lastViewedAt
+        action: BEFORE
+        customValue:
+          type: custom_days
+          value: "15"
+  - "1":
+      - operator: OR
+        firstValue: Plex.sw_viewedEpisodes
+        action: EQUALS
+        customValue:
+          type: number
+          value: 0
+      - operator: AND
+        firstValue: Plex.sw_lastEpisodeAddedAt
+        action: BEFORE
+        customValue:
+          type: custom_days
+          value: "40"
+      - operator: AND
+        firstValue: Seerr.isRequested
+        action: EQUALS
+        customValue:
+          type: boolean
+          value: "true"
+      - operator: AND
+        firstValue: Seerr.addUser
+        action: NOT_CONTAINS
+        customValue:
+          type: text
+          value: '["utilisateur1", "utilisateur2"]'
+      - operator: AND
+        firstValue: Plex.lastViewedAt
+        action: BEFORE
+        customValue:
+          type: custom_days
+          value: "15"
+      - operator: AND
+        firstValue: Sonarr.ended
+        action: EQUALS
+        customValue:
+          type: boolean
+          value: "true"
+  - "2":
+      - operator: OR
+        firstValue: Seerr.isRequested
+        action: EQUALS
+        customValue:
+          type: boolean
+          value: "true"
+      - operator: AND
+        firstValue: Plex.sw_allEpisodesSeenBy
+        action: CONTAINS
+        lastValue: Seerr.addUser
+      - operator: AND
+        firstValue: Seerr.addUser
+        action: NOT_CONTAINS
+        customValue:
+          type: text
+          value: '["utilisateur1", "utilisateur2"]'
+      - operator: AND
+        firstValue: Plex.lastViewedAt
+        action: BEFORE
+        customValue:
+          type: custom_days
+          value: "15"
+      - operator: AND
+        firstValue: Sonarr.ended
+        action: EQUALS
+        customValue:
+          type: boolean
+          value: "true"

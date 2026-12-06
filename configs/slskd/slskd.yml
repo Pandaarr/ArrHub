@@ -1,0 +1,27 @@
+# ArrHub - slskd : réglages de partage, en complément des variables de la stack 3
+# À copier dans /volume1/docker/slskd/slskd.yml, puis redémarrer le container.
+# Doc complète : https://github.com/slskd/slskd/blob/master/docs/config.md
+
+transfers:
+  upload:
+    slots: 10           # envois simultanés au total
+    speed_limit: 5000   # Ko/s, pour tous les envois
+  download:
+    slots: 50
+  groups:
+    # tout le monde : 4 envois chacun, à tour de rôle
+    default:
+      upload:
+        priority: 500
+        strategy: roundrobin
+        slots: 4
+    # ceux qui ne partagent rien (moins d'un fichier ou d'un dossier) passent en dernier, au ralenti
+    leechers:
+      thresholds:
+        files: 1
+        directories: 1
+      upload:
+        priority: 999
+        strategy: roundrobin
+        slots: 1
+        speed_limit: 100

@@ -2,7 +2,7 @@
 # Radarr, Sonarr, Lidarr et Bazarr. Rien ici ne passe par le VPN : ces apps ne font que piloter,
 # ce sont qBittorrent et les indexeurs (stack 2) qui sortent sur Internet.
 #
-# IMPORTANT : monter /volume1/media en entier (et pas Films, Series, Torrents séparément),
+# IMPORTANT : monter le dossier MEDIA_DIR (/volume1/media) en entier (et pas Films, Series, Torrents séparément),
 # sinon pas de hardlinks. Le même chemin (/media) doit se retrouver dans qBittorrent (stack 2).
 
 # Variables à renseigner dans Portainer (Environment variables, sous l'éditeur de la stack) :

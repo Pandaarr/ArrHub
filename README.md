@@ -177,11 +177,11 @@ Chaque stack a son fichier `.env` factice, à compléter :
 
 | Stack | Fichier à compléter | Variables |
 |---|---|---|
-| 1 | [1-arr-suite.env](stacks/1-arr-suite.env) | communes |
-| 2 | [2-vpn-video.env](stacks/2-vpn-video.env) | communes, `LAN_SUBNET`, `VPN_COUNTRIES`, `WIREGUARD_PRIVATE_KEY_VIDEO` |
-| 3 | [3-vpn-audio.env](stacks/3-vpn-audio.env) | communes, `LAN_SUBNET`, `VPN_COUNTRIES`, `WIREGUARD_PRIVATE_KEY_AUDIO`, `GLUETUN_AUDIO_API_KEY`, `SLSKD_WEB_USERNAME`, `SLSKD_WEB_PASSWORD`, `SLSKD_SLSK_USERNAME`, `SLSKD_SLSK_PASSWORD` |
-| 4 | [4-plex-jellyfin.env](stacks/4-plex-jellyfin.env) | communes |
-| 5 | [5-maintenance.env](stacks/5-maintenance.env) | communes |
+| 1 | [1-arr-suite.env](stacks/1-arr-suite.env) | `PUID`, `PGID`, `TZ`, volumes `DOCKER_DIR` et `MEDIA_DIR` |
+| 2 | [2-vpn-video.env](stacks/2-vpn-video.env) | `PUID`, `PGID`, `TZ`, volumes `DOCKER_DIR` et `MEDIA_DIR`, `LAN_SUBNET`, `VPN_COUNTRIES`, `WIREGUARD_PRIVATE_KEY_VIDEO` |
+| 3 | [3-vpn-audio.env](stacks/3-vpn-audio.env) | `PUID`, `PGID`, `TZ`, volumes `DOCKER_DIR` et `MEDIA_DIR`, `LAN_SUBNET`, `VPN_COUNTRIES`, `WIREGUARD_PRIVATE_KEY_AUDIO`, `GLUETUN_AUDIO_API_KEY`, `SLSKD_WEB_USERNAME`, `SLSKD_WEB_PASSWORD`, `SLSKD_SLSK_USERNAME`, `SLSKD_SLSK_PASSWORD` |
+| 4 | [4-plex-jellyfin.env](stacks/4-plex-jellyfin.env) | `PUID`, `PGID`, `TZ`, volumes `DOCKER_DIR` et `MEDIA_DIR` |
+| 5 | [5-maintenance.env](stacks/5-maintenance.env) | `PUID`, `PGID`, `TZ`, volumes `DOCKER_DIR` et `MEDIA_DIR` |
 | 6 | [6-watchtower.env](stacks/6-watchtower.env) | `TZ`, `WATCHTOWER_NOTIFICATION_URL` |
 
 | Variable | Rôle |

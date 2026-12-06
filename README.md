@@ -23,6 +23,9 @@ Depuis la première version, j'ai découpé mon installation en <b>plusieurs sta
 <br>
 <b>Toutes les app sensibles passent à travers un client VPN, donc avoir un compte chez un fournisseur VPN, de préférence avec redirection de port (Proton VPN ou autre) est requis pour utiliser tout cela.</b>
 
+> [!IMPORTANT]
+> Ces outils sont légaux ; ce que vous en faites relève de votre responsabilité et des lois de votre pays. Respectez les règles de vos trackers (partage minimum, limites de recherche…).
+
 ### Prérequis
 
 - Un NAS ou serveur capable d'exécuter Docker

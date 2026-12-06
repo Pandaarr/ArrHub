@@ -1,9 +1,6 @@
 # ArrHub
 Guide d'installation et recommandations pour un écosystème Plex complet : automatisation et gestion de téléchargements torrents, stable et safe, demandes, nettoyage et supervision. Pensé pour Plex, mais tout fonctionne aussi avec Jellyfin, présent dans la stack 4 à côté de Plex (ou à sa place).
 
-> [!TIP]
-> **Vous avez déjà votre installation et vous voulez juste les custom formats Radarr/Sonarr ?** C'est par ici ⇢ [custom-formats](custom-formats)
-
 ## Sommaire
 
 - [Caractéristiques](#caracteristiques)

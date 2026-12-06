@@ -68,7 +68,7 @@ Seules les stacks 2 et 3 sortent sur Internet pour télécharger, et elles le fo
 Vous n'êtes pas obligés de tout prendre : la 1, la 2 et la 4 suffisent pour un Plex (ou un Jellyfin) automatisé. La 3 ne sert que si vous voulez Soulseek pour la musique, la 5 est du confort (mais quel confort).
 
 > [!NOTE]
-> **Pourquoi deux VPN ?** Un tunnel Proton VPN ne redirige qu'un seul port. qBittorrent et Soulseek en ont besoin chacun pour être joignables par les autres (sinon on ne télécharge que chez ceux qui ont eux-mêmes un port ouvert). Deux Gluetun, deux configurations WireGuard, chacun son port, et chacun le reporte tout seul dans son app.
+> **Pourquoi deux connexions VPN ?** Un seul abonnement suffit, mais il faut deux connexions simultanées : une connexion Proton VPN ne redirige qu'un seul port, et qBittorrent comme Soulseek en ont besoin chacun pour être joignables par les autres (sinon on ne télécharge que chez ceux qui ont eux-mêmes un port ouvert). Deux Gluetun, chacun avec sa configuration WireGuard et son port, qu'il reporte tout seul dans son app. Chaque connexion compte dans la limite d'appareils de votre abonnement.
 
 ## Architecture des dossiers requise
 
@@ -173,7 +173,7 @@ Les clés et mots de passe ne s'écrivent **pas dans les stacks** : ce sont des 
 | Stack | Fichier à compléter | Secret | Où le trouver |
 |---|---|---|---|
 | 2 | [2-vpn-video.env](stacks/2-vpn-video.env) | `WIREGUARD_PRIVATE_KEY_VIDEO` | la ligne `PrivateKey` d'une configuration WireGuard générée chez votre fournisseur VPN, redirection de port activée |
-| 3 | [3-vpn-audio.env](stacks/3-vpn-audio.env) | `WIREGUARD_PRIVATE_KEY_AUDIO` | idem, mais **une autre configuration** que celle de la stack 2 (un tunnel = une configuration) |
+| 3 | [3-vpn-audio.env](stacks/3-vpn-audio.env) | `WIREGUARD_PRIVATE_KEY_AUDIO` | idem, mais **une autre configuration** que celle de la stack 2 (une connexion = une configuration) |
 | | | `GLUETUN_AUDIO_API_KEY` | une longue chaîne aléatoire de votre choix (un gestionnaire de mots de passe fait ça très bien) : elle protège l'API de Gluetun que slskd interroge |
 | | | `SLSKD_WEB_USERNAME`, `SLSKD_WEB_PASSWORD` | le compte de la Web UI de slskd, à inventer |
 | | | `SLSKD_SLSK_USERNAME`, `SLSKD_SLSK_PASSWORD` | votre compte Soulseek |

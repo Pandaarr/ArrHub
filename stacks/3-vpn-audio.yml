@@ -1,6 +1,6 @@
-# ArrHub - Stack 3/6 : le VPN "audio" pour Soulseek
-# Un second Gluetun, dédié à slskd. Pourquoi pas le même que la stack 2 ? Parce qu'un tunnel
-# Proton VPN ne redirige qu'UN port, et que qBittorrent comme Soulseek en veulent un chacun pour
+# ArrHub - Stack 3/6 : la connexion VPN "audio" pour Soulseek
+# Un second Gluetun, dédié à slskd : une seconde connexion VPN sur le même abonnement. Pourquoi pas
+# la même que la stack 2 ? Parce qu'une connexion Proton VPN ne redirige qu'UN port, et que qBittorrent comme Soulseek en veulent un chacun pour
 # être joignables (sinon on ne télécharge que chez les autres qui ont un port ouvert).
 
 # Secrets à renseigner dans Portainer (Environment variables, sous l'éditeur de la stack) :
@@ -27,7 +27,7 @@ services:
     environment:
       - VPN_SERVICE_PROVIDER=protonvpn
       - VPN_TYPE=wireguard
-      - WIREGUARD_PRIVATE_KEY=${WIREGUARD_PRIVATE_KEY_AUDIO} # une AUTRE clé que celle du VPN vidéo (une configuration WireGuard par tunnel)
+      - WIREGUARD_PRIVATE_KEY=${WIREGUARD_PRIVATE_KEY_AUDIO} # une AUTRE clé que celle de la connexion vidéo (une configuration WireGuard par connexion)
       - SERVER_COUNTRIES=France
       - PORT_FORWARD_ONLY=on
       - VPN_PORT_FORWARDING=on

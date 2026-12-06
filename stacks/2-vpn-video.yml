@@ -1,4 +1,4 @@
-# ArrHub - Stack 2/6 : le VPN "vidéo" et tout ce qui touche aux torrents
+# ArrHub - Stack 2/6 : la connexion VPN "vidéo" et tout ce qui touche aux torrents
 # Gluetun + qBittorrent, Prowlarr, FlareSolverr et cross-seed.
 # Tout ce qui est déclaré avec network_mode: "service:gluetun-video" sort UNIQUEMENT par le VPN :
 # si le tunnel tombe, ces containers n'ont plus Internet (c'est voulu, pas de fuite d'IP).

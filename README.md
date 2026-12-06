@@ -155,7 +155,7 @@ Un hardlink est simplement une seconde référence vers un même fichier sur le 
 </ol>
 
 > [!TIP]
-> **Plus rapide, en une commande SSH** (sur un Synology : activer SSH dans `Panneau de configuration > Terminal & SNMP`, puis `ssh votre_utilisateur@IP_DU_NAS`). Remplacer `XXXX:XXXX` par votre PUID:PGID, et retirer `gluetun-audio slskd` si vous ne prenez pas la stack 3 :
+> **Plus rapide, en une commande SSH** (sur un Synology : activer SSH dans `Panneau de configuration > Terminal & SNMP`, puis `ssh votre_utilisateur@IP_DU_NAS`). Remplacer `XXXX:XXXX` par votre PUID:PGID, et retirer les dossiers des stacks non désirées :
 > ```sh
 > cd /volume1/docker && \
 > DOSSIERS="bazarr cleanuparr cross-seed gluetun-video gluetun-audio jellyfin lidarr maintainerr/data plex prowlarr qbittorrent radarr seerr slskd sonarr uptime-kuma" && \

@@ -126,10 +126,6 @@ Un hardlink est simplement une seconde référence vers un même fichier sur le 
 
 <br>
 
-> [!TIP]
-> **Sur un serveur Linux avec les médias sur un NAS**, c'est la même logique : monter le partage du NAS (NFS de préférence) sur un seul point, par exemple `/mnt/nas/media`, et remplacer `/volume1/media` par ce chemin dans toutes les stacks. Les hardlinks fonctionnent tant que téléchargements et bibliothèques sont dans ce même partage.
-
-<br>
 
 
 <a id="guide"></a>

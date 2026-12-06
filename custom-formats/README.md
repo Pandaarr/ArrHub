@@ -262,4 +262,6 @@ Et un second profil pour les équipes que vous ne voulez plus voir : **Ne doit p
 - **Profils de délai** (`Settings > Profiles > Delay Profiles`) : cocher le contournement « si le score dépasse » et le mettre au seuil (90) : une release idéale part tout de suite au lieu d'attendre le délai.
 - **Sonarr, titre d'épisode requis** (`Settings > Media Management`) : **Pour les sorties de saison en bloc**. Sur « Toujours », un épisode tout juste sorti dont le titre est encore « TBA » attend avant d'être importé.
 
+Les autres réglages de Radarr et Sonarr (nommage, hardlinks, client de téléchargement) sont dans [configs](../configs#arr).
+
 Have fun !

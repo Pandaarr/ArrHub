@@ -14,7 +14,7 @@ Guide d'installation et recommandations pour un écosystème Plex complet : auto
 - [Guide d'installation](#guide)
 - [Les secrets dans Portainer](#variables)
 - [Liste des containers et leurs fonctionnalités](#containers)
-- **[Configurations des apps](configs)** : cross-seed, qBittorrent, Cleanuparr, Maintainerr et slskd, anonymisées
+- **[Configurations des apps](configs)** : Radarr, Sonarr, Lidarr, Seerr, qBittorrent, cross-seed, Cleanuparr, Maintainerr et slskd, anonymisées
 - **[Custom formats Radarr / Sonarr](custom-formats)** : formats prêts à importer, profils, page Qualité et réglages qui vont avec
 
 <a id="caracteristiques"></a>

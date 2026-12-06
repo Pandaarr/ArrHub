@@ -6,6 +6,8 @@ Quand une app se configure par un fichier, une commande SSH le dépose au bon en
 
 | App | Comment | Fichiers |
 |---|---|---|
+| [Radarr, Sonarr et Lidarr](#arr) | dans l'interface (la qualité : [custom-formats](../custom-formats)) | |
+| [Seerr](#seerr) | dans l'interface | |
 | [cross-seed](#cross-seed) | fichier, commande SSH | [config.js](cross-seed/config.js) |
 | [qBittorrent](#qbittorrent) | catégories par fichier, le reste dans l'interface | [categories.json](qbittorrent/categories.json) |
 | [Cleanuparr](#cleanuparr) | dans l'interface, liste blanche par fichier | [arr-video-whitelist.txt](cleanuparr/arr-video-whitelist.txt) |
@@ -14,6 +16,93 @@ Quand une app se configure par un fichier, une commande SSH le dépose au bon en
 
 > [!NOTE]
 > Les commandes supposent que les stacks sont déployées (les dossiers existent) et sont à lancer en SSH sur le serveur. Remplacer `XXXX:XXXX` par votre PUID:PGID.
+
+<a id="arr"></a>
+
+## Radarr, Sonarr et Lidarr
+
+> [!TIP]
+> **La qualité a son propre guide** : page Qualité, profils, custom formats, propers et profils de délai sont dans [custom-formats](../custom-formats). Ici, seulement le reste : nommage, hardlinks et client de téléchargement.
+
+Tout se règle dans `Settings`, options avancées affichées (`Show Advanced`).
+
+**Media Management**
+
+| Réglage | Radarr | Sonarr | Lidarr |
+|---|---|---|---|
+| Rename Movies / Episodes / Tracks | coché | coché | coché |
+| Colon Replacement | Replace with Space Dash | Smart Replace | Smart Replace |
+| Use Hardlinks instead of Copy | **coché** (voir [hardlinks](../README.md#architecture-des-dossiers-requise)) | **coché** | **coché** |
+| Import Extra Files | `srt, sub, nfo` | `srt, sub, nfo` | `.jpg, .jpeg, .sfv, .cue, .log, .nfo` |
+| Delete empty folders | coché | coché | coché |
+| Unmonitor Deleted Movies / Episodes | coché | décoché | |
+| Root Folders | `/media/Films` | `/media/Series` | `/media/Musique` |
+
+**Formats de nommage** (le titre du film en français, la langue et la qualité dans le nom du fichier) :
+
+```text
+Radarr  Standard Movie Format    {Movie Title:FR} ({Release Year}) - {MediaInfo AudioLanguages}.{Quality Title}.{MediaInfo AudioCodec}.{MediaInfo VideoCodec}
+        Movie Folder Format      {Movie Title:FR} ({Release Year})
+
+Sonarr  Standard Episode Format  {Series.Title}.S{season:00}E{episode:00}.{MediaInfo AudioLanguages}.{Quality Title}.{MediaInfo AudioCodec}.{MediaInfo VideoCodec}
+        Series Folder Format     {Series Title}
+        Season Folder Format     Season {season:00}
+
+Lidarr  Standard Track Format    ({Release Year}) {Album Title} {(Album Disambiguation)} [{Album Type}]/{Artist Name} - {Album Title} - {track:00} - {Track Title}
+        Multi Disc Track Format  ({Release Year}) {Album Title} {(Album Disambiguation)} [{Album Type}]/{Artist Name} - {Album Title} - {medium:0}{track:00} - {Track Title}
+        Artist Folder Format     {Artist CleanNameThe}
+```
+
+**Download Clients** : qBittorrent, hôte `IP_DU_NAS`, port `8080` (publié par Gluetun), identifiants de sa Web UI.
+
+| Réglage | Radarr | Sonarr | Lidarr |
+|---|---|---|---|
+| Category | `Movies` | `TV Shows` | `Music` |
+| Remove Completed | **décoché** : c'est Cleanuparr qui retire les torrents, une fois le partage fini | décoché | décoché |
+| Remove Failed Downloads | coché | coché | coché |
+
+Les catégories sont celles de [qBittorrent](#qbittorrent) : chacune range ses téléchargements dans son dossier de `/media/Torrents`.
+
+> [!NOTE]
+> **Soulseek dans Lidarr (option)** : le plugin [Tubifarry](https://github.com/TypNull/Tubifarry) ajoute slskd comme client de téléchargement, pour que Lidarr cherche aussi sur Soulseek ce qu'il ne trouve pas en torrent. Sans lui, slskd s'utilise à la main depuis sa Web UI.
+
+<a id="seerr"></a>
+
+## Seerr
+
+Tout se règle dans son interface (`Paramètres`). Libellés de l'interface en français.
+
+**Général**
+
+| Réglage | Valeur |
+|---|---|
+| Pays de streaming | France |
+| Autoriser les demandes partielles de séries | coché (on peut demander une seule saison) |
+| Masquer les éléments bloqués | coché |
+
+**Utilisateurs**
+
+| Réglage | Valeur |
+|---|---|
+| Permissions par défaut | Demander, Valider automatiquement, Voir les demandes, Voir les ajouts récents |
+| Limite globale de demandes de films | 10 tous les 7 jours |
+| Limite globale de demandes de séries | 4 tous les 7 jours |
+
+Avec « Valider automatiquement », une demande part tout de suite dans Radarr ou Sonarr, sans attendre votre accord : la limite de demandes sert de garde-fou.
+
+**Services**, un serveur Radarr et un serveur Sonarr, chacun « Serveur par défaut » :
+
+| Réglage | Radarr | Sonarr |
+|---|---|---|
+| Profil de qualité | HD-1080p (voir [custom-formats](../custom-formats)) | HD-1080p |
+| Dossier racine | `/media/Films` | `/media/Series` |
+| Disponibilité minimale | Publié | |
+| Dossiers de saison | | coché |
+| Surveiller les nouvelles saisons | | Toutes |
+| Activer les analyses | coché | coché |
+| Tager les demandes | coché | coché |
+
+« Tager les demandes » ajoute dans Radarr et Sonarr une étiquette avec l'identifiant et le nom de celui qui a demandé : on sait qui a demandé quoi.
 
 <a id="cross-seed"></a>
 

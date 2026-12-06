@@ -14,8 +14,8 @@ Guide d'installation et recommandations pour un écosystème Plex complet : auto
 - [Guide d'installation](#guide)
 - [Les secrets dans Portainer](#variables)
 - [Liste des containers et leurs fonctionnalités](#containers)
-- **[Configurations des apps](configs)** : Radarr, Sonarr, Lidarr, Seerr, qBittorrent, cross-seed, Cleanuparr, Maintainerr et slskd, anonymisées
-- **[Custom formats Radarr / Sonarr](custom-formats)** : formats prêts à importer, profils, page Qualité et réglages qui vont avec
+- **[Configurations des apps](#configurations)** : Radarr, Sonarr, Lidarr, Seerr, qBittorrent, cross-seed, Cleanuparr, Maintainerr et slskd, anonymisées
+- **[Custom formats Radarr / Sonarr](#custom-formats)** : formats prêts à importer, profils, page Qualité et réglages qui vont avec
 
 <a id="caracteristiques"></a>
 <h2>Caractéristiques</h2>
@@ -260,5 +260,16 @@ Outil de maintenance pour l'écosystème *Arr permettant notamment de supprimer 
 
 <br>
 
-> [!TIP]
-> **Pour aller plus loin, les custom format Radarr/Sonarr :** Mini guide pour grab et MAJ ses médias dans la version la plus légère sans rogner sur la qualité, avec des formats personnalisés (prêts à importer), un profil unique dans Radarr et dans Sonarr, et les réglages qui vont avec. Sobre en place, toute la bibliothèque reste en partage via cross-seed, et tout s'ajuste facilement ⇢ [custom-formats](custom-formats)
+<a id="configurations"></a>
+<h2>Configurations des apps</h2>
+
+Mes réglages de Radarr, Sonarr, Lidarr, Seerr, qBittorrent, cross-seed, Cleanuparr, Maintainerr et slskd, anonymisés, pour partir d'une base qui tourne au lieu d'une page blanche : fichiers de configuration à déposer par une commande SSH, règles Maintainerr à importer en YAML, et le reste à reporter dans l'interface de chaque app.
+
+⇢ [configs](configs)
+
+<a id="custom-formats"></a>
+<h2>Custom formats Radarr / Sonarr</h2>
+
+Mini guide pour grab et MAJ ses médias dans la version la plus légère sans rogner sur la qualité, avec des formats personnalisés (prêts à importer), un profil unique dans Radarr et dans Sonarr, la page Qualité et les réglages qui vont avec. Sobre en place, toute la bibliothèque reste en partage via cross-seed, et tout s'ajuste facilement.
+
+⇢ [custom-formats](custom-formats)

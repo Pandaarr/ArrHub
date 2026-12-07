@@ -56,7 +56,7 @@ Comme c'est rapporté à la durée, c'est le seul réglage qui sait qu'un film d
 | Qualités | Min | Préféré | Max | Pour un épisode de 45 min |
 |---|---|---|---|---|
 | 720p (HDTV, WEBDL, WEBRip, Bluray) | 4,3 | 11,4 | 63,6 | 600 kb/s · 1600 kb/s · 2,9 Go max |
-| 1080p (HDTV, WEBDL, WEBRip, Bluray) | 10,7 | 15 | 37 | 1500 kb/s · 2100 kb/s · 1,67 Go max |
+| 1080p (HDTV, WEBDL, WEBRip, Bluray) | 10,7 | 15 | 38 | 1500 kb/s · 2100 kb/s · 1,71 Go max |
 
 Un Min plus bas que dans Radarr : un épisode qui n'existe qu'en version légère ne manque pas dans la saison. L'animation est d'ailleurs très propre à ce débit.
 

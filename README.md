@@ -221,7 +221,7 @@ Pour changer un secret plus tard : `Stacks >` la stack `> Editor`, même section
     <li><b><a href="https://github.com/qdm12/gluetun-wiki" target="_blank">Gluetun</a></b><br>
     Client VPN pour plusieurs fournisseurs VPN, écrit en Go et utilisant OpenVPN ou Wireguard, DNS sur TLS, avec quelques serveurs proxy intégrés. Ici en deux exemplaires, un par port redirigé</li>
     <li><b><a href="https://github.com/linuxserver/docker-qbittorrent" target="_blank">qBittorrent</a></b> <i style="font-size: 12px;">(passe par gluetun)</i><br>
-    Client torrent de qualité. Version libtorrent v1 figée, la v2 n'étant pas prise en charge par tous les trackers</li>
+    Client torrent de qualité, en libtorrent v1 : la v2 n'est pas acceptée par tous les trackers</li>
     <li><b><a href="https://github.com/prowlarr/prowlarr" target="_blank">Prowlarr</a></b> <i style="font-size: 12px;">(passe par gluetun)</i><br>
     Gestionnaire d'indexeurs/proxy développé à partir de la pile de base populaire *arr .net/reactjs, conçu pour s'intégrer à vos différentes applications PVR. Il prend en charge la gestion aussi bien des trackers Torrent que des indexeurs Usenet, et pousse tout seul les indexeurs dans Radarr, Sonarr et Lidarr</li>
     <li><b><a href="https://github.com/FlareSolverr/FlareSolverr" target="_blank">Flaresolverr</a></b> <i style="font-size: 12px;">(passe par gluetun)</i><br>

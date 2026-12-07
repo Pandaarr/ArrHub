@@ -52,8 +52,8 @@ services:
 
   qbittorrent:
     # client torrent : https://www.qbittorrent.org/
-    # version libtorrent v1 figée : la v2 n'est pas prise en charge par tous les trackers
-    image: lscr.io/linuxserver/qbittorrent:5.2.3-libtorrentv1
+    # libtorrent v1, toujours à jour : la v2 n'est pas acceptée par tous les trackers
+    image: lscr.io/linuxserver/qbittorrent:libtorrentv1
     container_name: qbittorrent
     restart: unless-stopped
     depends_on:

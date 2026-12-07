@@ -39,10 +39,7 @@ L'idée en une phrase : c'est le **débit minimum** (page Qualité) qui garantit
 
 ## 1. La page Qualité : le vrai garde-fou
 
-`Settings > Quality`. Chaque qualité a trois curseurs : **Min**, **Préféré** et **Max**.
-
-> [!WARNING]
-> Ces valeurs sont en **Mo par minute de film**, PAS en Mbit/s. J'avais mis 2,5 en Préféré en pensant « 2,5 Mbit/s »... ce qui fait en réalité ~330 kb/s. Repère : **1 Mo/min ≈ 140 kb/s**, et ≈ 0,126 Go pour un film de 2 h.
+`Settings > Quality`. Chaque qualité a trois curseurs, en **Mo par minute** : **Min**, **Préféré** et **Max**.
 
 Comme c'est rapporté à la durée, c'est le seul réglage qui sait qu'un film de 3 h en 2 Go est maigre alors qu'un film d'1 h 30 en 2 Go est très bien.
 
@@ -54,7 +51,14 @@ Comme c'est rapporté à la durée, c'est le seul réglage qui sait qu'un film d
 | 1080p (HDTV, WEBDL, WEBRip, Bluray) | 14,3 | 17,9 | 159 | 2000 kb/s · 2500 kb/s · 20 Go max |
 | 2160p (HDTV, WEBDL, WEBRip, Bluray) | 35,8 | 71,5 | 238 | 5000 kb/s · 10000 kb/s · 30 Go max |
 
-**Sonarr** : mêmes Préféré et Max, mais un Min plus bas (720p **4,3**, 1080p **10,7**, soit 600 et 1500 kb/s). Un épisode qui n'existe qu'en version légère ne serait sinon plus téléchargé du tout, et il manquerait dans la saison. L'animation est d'ailleurs très propre à ce débit.
+**Sonarr**
+
+| Qualités | Min | Préféré | Max | Pour un épisode de 45 min |
+|---|---|---|---|---|
+| 720p (HDTV, WEBDL, WEBRip, Bluray) | 4,3 | 11,4 | 63,6 | 600 kb/s · 1600 kb/s · 2,9 Go max |
+| 1080p (HDTV, WEBDL, WEBRip, Bluray) | 10,7 | 15 | 30 | 1500 kb/s · 2100 kb/s · 1,35 Go max |
+
+Un Min plus bas que dans Radarr : un épisode qui n'existe qu'en version légère ne manque pas dans la saison. L'animation est d'ailleurs très propre à ce débit.
 
 Le **Min** refuse net tout ce qui est en dessous. Le **Préféré** ne départage qu'à score égal, en tout dernier (après les seeders), donc il joue peu. Le **Max** coupe les fichiers démesurés.
 
@@ -71,9 +75,6 @@ Le **Min** refuse net tout ce qui est en dessous. Le **Préféré** ne départag
 
 **[DV (WEBDL)](radarr/dv-webdl.json)**<br>
 Pour exclure les médias qui indiquent uniquement DV (Dolby Vision), non compatible avec mon matériel ou celui des personnes avec qui je partage ma bibliothèque.<br>
-<br>
-**[DV + HDR](radarr/dv-plus-hdr.json)**<br>
-Le jumeau du précédent : reconnaît le Dolby Vision qui a une base HDR10, lue par tout matériel assez récent. Laissé à 0, ça évite d'exclure trop de sources.<br>
 <br>
 **[HDR](radarr/hdr.json)**<br>
 Reconnaît HDR, HDR10, HDR10+ (mais pas « HDRip » ni « SDR »), pour préférer le HDR en 4K.<br>
@@ -172,7 +173,7 @@ Une VF de 2 Go ou moins fait 130 et atteint le seuil, un MULTi au mieux 120.
 
 ### Custom Formats
 
-**[DV (WEBDL)](sonarr/dv-webdl.json)**, **[DV + HDR](sonarr/dv-plus-hdr.json)**, **[HDR](sonarr/hdr.json)**, **[FR](sonarr/fr.json)**, **[VOF](sonarr/vof.json)**, **[MULTi](sonarr/multi.json)**, **[VOST](sonarr/vost.json)**, **[x265](sonarr/x265.json)**, **[x264](sonarr/x264.json)**<br>
+**[DV (WEBDL)](sonarr/dv-webdl.json)**, **[HDR](sonarr/hdr.json)**, **[FR](sonarr/fr.json)**, **[VOF](sonarr/vof.json)**, **[MULTi](sonarr/multi.json)**, **[VOST](sonarr/vost.json)**, **[x265](sonarr/x265.json)**, **[x264](sonarr/x264.json)**<br>
 Les mêmes que dans Radarr.<br>
 <br>
 **[FRQ](sonarr/frq.json)**<br>
@@ -186,9 +187,6 @@ Un pack de saison en MULTi ou en VOF. Ce sont eux qui font qu'en fin de saison, 
 <br>
 **[Episode ≤ 600 Mo](sonarr/episode-max-600-mo.json)**, **[≤ 800 Mo](sonarr/episode-max-800-mo.json)**, **[≤ 1 Go](sonarr/episode-max-1-go.json)**, **[≤ 2 Go](sonarr/episode-max-2-go.json)**<br>
 Orienter vers des épisodes légers. Petits bonus seulement : ils départagent deux releases de même langue, sans jamais faire préférer une VF à un MULTi.<br>
-<br>
-**[Light](sonarr/light.json)**, **[Season Pack ≤ 3](sonarr/season-pack-max-3-go.json)** / **[6](sonarr/season-pack-max-6-go.json)** / **[9](sonarr/season-pack-max-9-go.json)** / **[12](sonarr/season-pack-max-12-go.json)** / **[15 Go](sonarr/season-pack-max-15-go.json)**, **[Season Pack > 15 Go](sonarr/season-pack-plus-de-15-go.json)**<br>
-Mon ancienne logique, gardée à 0 : les packs de saison par tranche de taille. Ça ne marche pas, pour une raison expliquée juste en dessous.<br>
 
 <a id="sonarr-profils"></a>
 
@@ -208,8 +206,9 @@ Mon ancienne logique, gardée à 0 : les packs de saison par tranche de taille. 
 | Episode ≤ 600 Mo | 3 |
 | Episode ≤ 800 Mo | 2 |
 | Episode ≤ 1 Go | 1 |
+| Muet | 1 |
 | FR | 0 |
-| Season Pack (toutes tranches), Light, x264 | 0 |
+| x264 | 0 |
 | FRQ | -20 |
 | DV (WEBDL) | -10000 |
 | **Score minimum** | 0 |
@@ -237,7 +236,7 @@ Le +10 sous 2 Go écarte les épisodes démesurés. Les petits bonus (+1 à +3) 
 > D'où ce barème : un épisode seul plafonne à 56 et n'atteint jamais le seuil, un pack MULTi ou VOF x265 fait 90 et l'atteint. Un pack x264 (80) remplace les épisodes, puis sera lui-même remplacé par un pack x265.
 
 > [!WARNING]
-> **Sonarr ne connaît pas la taille d'un pack déjà importé**, seulement celle de chaque fichier épisode. Pour lui, un épisode issu d'un pack de 12 Go pèse 1,2 Go, donc « ≤ 3 Go » : un barème par taille de pack ne fait JAMAIS remplacer un pack par un pack plus léger (l'ancien a toujours l'air plus petit). C'est pour ça que mes « Season Pack ≤ N Go » sont à 0. Un pack ne se remplace automatiquement que s'il est mieux noté sur autre chose (x264 → x265, VOSTFR → MULTi) ; un pack x265 plus léger se prend à la main.
+> **Sonarr ne connaît pas la taille d'un pack déjà importé**, seulement celle de chaque épisode. Un pack ne se remplace donc que s'il est mieux noté (x264 → x265, VOSTFR → MULTi) ; un pack plus léger se prend à la main.
 
 <a id="release"></a>
 

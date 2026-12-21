@@ -261,7 +261,7 @@ Et un troisième, si vous ne souhaitez pas de sous-titres générés par IA : **
 
 - **Propers et Repacks** (`Settings > Media Management`, options avancées) : **Do Not Prefer**. Avec « Do Not Upgrade », Radarr refusait toute release normale face à un fichier marqué REPACK, quel que soit son score. Chez moi, 54 films étaient bloqués comme ça, et leur passage en Do Not Prefer a libéré **146 Go** en une recherche.
 - **Profils de délai** (`Settings > Profiles > Delay Profiles`) : cocher le contournement « si le score dépasse » et le mettre au seuil (90) : une release idéale part tout de suite au lieu d'attendre le délai.
-- **Sonarr, titre d'épisode requis** (`Settings > Media Management`) : **Pour les sorties de saison en bloc**. Sur « Toujours », un épisode tout juste sorti dont le titre est encore « TBA » attend avant d'être importé.
+- **Sonarr, titre de l'épisode requis** (`Settings > Media Management`) : **Uniquement pour les versions de saison en masse**. Sur « Toujours », un épisode tout juste sorti dont le titre est encore « TBA » attend avant d'être importé.
 
 Les autres réglages de Radarr et Sonarr (nommage, hardlinks, client de téléchargement) sont dans [configs](../configs#arr).
 

@@ -253,6 +253,8 @@ Profil sans tag (s'applique à tout) :
 
 Et un second profil pour les équipes que vous ne voulez plus voir : **Ne doit pas contenir** `/\b(equipe1|equipe2)\b/i`.
 
+Et un troisième, sans tag, pour les sous-titres générés par IA : **Ne doit pas contenir** `/\b(ai|ia)[ ._-]?sub(s|fr|bed)?\b/i`.
+
 <a id="reglages"></a>
 
 ## 5. Les petits réglages qui vont avec

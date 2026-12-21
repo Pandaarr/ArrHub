@@ -228,6 +228,8 @@ Le +10 sous 2 Go écarte les épisodes démesurés. Les petits bonus (+1 à +3) 
 
 **Ultra-HD** : même logique, groupe WEBRip / WEBDL / Bluray 2160p, MULTi / VOF 30, VOST 10, FRQ -20, HDR 10 (le HDR y joue le rôle du x265), Pack MULTi / VOF 50, seuil 90.
 
+**Kids-FR 1080p** : comme celui de Radarr (FR 30, MULTi 20, VOST 15, FRQ -20, seuil 120), avec les bonus « Episode » à la place des tailles de film : ≤ 2 Go 10, ≤ 1 Go 20, ≤ 800 Mo 30, ≤ 600 Mo 40. Muet 1.
+
 > [!NOTE]
 > **Le pack de fin de saison remplace tout.** Une série en cours arrive épisode par épisode, en MULTi, en VOSTFR, en VF selon ce qui sort. Quand la saison est finie, le pack MULTi arrive, et c'est lui que je veux, pour avoir une saison uniforme. Deux règles de Sonarr à connaître :
 > - il refuse un pack dès qu'**un seul** épisode de la saison atteint déjà le seuil ;

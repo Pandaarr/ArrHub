@@ -104,6 +104,8 @@ Avec « Valider automatiquement », une demande part tout de suite dans Radarr o
 
 « Tager les demandes » ajoute dans Radarr et Sonarr une étiquette avec l'identifiant et le nom de celui qui a demandé : on sait qui a demandé quoi.
 
+**Règles de contournement** (`Paramètres > Services`) : une demande du genre Familial part avec le profil **Kids-FR 1080p**, dans Radarr comme dans Sonarr (Familial ou Kids pour les séries).
+
 <a id="cross-seed"></a>
 
 ## cross-seed

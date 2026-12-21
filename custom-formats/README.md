@@ -246,7 +246,7 @@ Le +10 sous 2 Go écarte les épisodes démesurés. Les petits bonus (+1 à +3) 
 
 Profil sans tag (s'applique à tout) :
 
-- **Doit contenir** : `/\b(multi|vostfr|vost|subfr|subfrench|french|fr|truefrench|truefr|vff|vfi|vf2|vfb|vof)\b/i` (dans Sonarr, ajouter un second terme `/\b(muet|silent)\b/i`)
+- **Doit contenir** : `/\b(multi|vostfr|vost|subfr|subfrench|french|fr|truefrench|truefr|vff|vfi|vf2|vfb|vof)\b/i` et un second terme `/\b(muet|silent)\b/i`
 - **Ne doit pas contenir** :
   - `/\b(xvid|divx|avi|wma|fastsub|fansub|av1)\b/i`
   - `/^(?!.*\bhdr).*\b(dv|dovi|dolby[ ._-]?vision)\b/i` : le Dolby Vision est refusé **sauf** si le titre mentionne aussi du HDR (hybride DV + HDR10, lisible partout)

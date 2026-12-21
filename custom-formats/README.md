@@ -251,7 +251,7 @@ Profil sans tag (s'applique à tout) :
   - `/\b(xvid|divx|avi|wma|fastsub|fansub|av1)\b/i`
   - `/^(?!.*\bhdr).*\b(dv|dovi|dolby[ ._-]?vision)\b/i` : le Dolby Vision est refusé **sauf** si le titre mentionne aussi du HDR (hybride DV + HDR10, lisible partout)
 
-Et un second profil pour les équipes que vous ne voulez plus voir : **Ne doit pas contenir** `/\b(equipe1|equipe2)\b/i`.
+Et un second profil pour les équipes que vous voulez exclure : **Ne doit pas contenir** `/\b(equipe1|equipe2)\b/i`.
 
 Et un troisième, sans tag, pour les sous-titres générés par IA : **Ne doit pas contenir** `/\b(ai|ia)[ ._-]?sub(s|fr|bed)?\b/i`.
 
